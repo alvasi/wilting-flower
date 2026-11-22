@@ -1,0 +1,34 @@
+/*
+  Shared design values. Screens and index.css use these names.
+  When the game art arrives, change the values in this file.
+
+  Name a token by its job (--color-petal), not by the current paint (--pink-400).
+  Layout for one screen belongs beside that screen, for example
+  src/features/room/Room.module.css. This file holds only the shared values.
+*/
+
+:root {
+  --color-bg: #f6f1ea;
+  --color-ink: #2a2420;
+  --color-accent: #8c4a3a;
+  --color-miss: #9b3d3d;
+  --color-stem: #3f6b4a;
+  --color-petal: #c47b84;
+
+  --font-body: system-ui, sans-serif;
+  --space-md: 1.25rem;
+  --space-lg: 2rem;
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #1c1917;
+    --color-ink: #f3ece4;
+    --color-accent: #d4a394;
+    --color-miss: #e08b8b;
+    --color-stem: #8fbf9a;
+    --color-petal: #e3a8ae;
+  }
+}

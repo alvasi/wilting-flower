@@ -1,3 +1,9 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.python-version
+
 # Compiled class file
 *.class
 

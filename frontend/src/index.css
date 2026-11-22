@@ -1,0 +1,25 @@
+@import "./styles/tokens.css";
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  line-height: 1.5;
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md);
+}
+
+section + section {
+  margin-top: var(--space-lg);
+}
+
+h1,
+h2 {
+  font-weight: 500;
+  color: var(--color-accent);
+}

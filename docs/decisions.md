@@ -36,7 +36,7 @@ A simple log of choices and why we made them. Add new bullets under the right ca
 
 - **Shared design tokens for space, type, radius, and controls** — components use `--space-*`, `--text-*`, `--radius-*`, `--control-*` so the UI stays consistent when art and screens evolve (`apps/wilting-flower/src/styles/tokens.css`).
 - **Calligraphy chic on a paper field (era 05)** — warm paper page, ink rules, leaf wash only on the art panel; stronger contrast so the plant and blooms carry the imagery (`docs/design-evolution.md`).
-- **Bilingual brand: Wilting Flower + 花兒也謝了** — closer to the original game title; Chinese appears as vertical title / subtitle, not as decorative seal spam (no redundant 花 chop — 花 is already in the name).
+- **Bilingual brand: Wilting Flower + 花兒也謝了** — closer to the original game title; Chinese is a vertical strip only (not under the English title); no decorative 花 seal (花 is already in the name).
 - **Plain English, metaphor in the picture** — Host / Join, bloom costs, wilt vs word-found; avoid overworked orchard/brush idioms in every line.
 - **Full-page sage / mint field rejected** — green-on-green flattened hierarchy and felt less brand-specific than ink-on-paper.
 - **Lobby is product, not scaffold** — brand + plant + one create/join path; component gallery only in local `import.meta.env.DEV`.

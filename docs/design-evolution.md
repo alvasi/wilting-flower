@@ -52,7 +52,7 @@ Magazine pacing and bloom meter on a full sage field. Useful study for web-first
 
 ## 05 · Calligraphy chic (current direction)
 
-Paper field + ink rules + one quiet leaf art panel. English product name with **花兒也謝了** as the Chinese brand line (vertical strip and/or subtitle). Plain game English; bloom meter and plant stay the miss metaphor.
+Paper field + ink rules + one quiet leaf art panel. English product name with **花兒也謝了** as a **vertical-only** Chinese brand strip (not repeated under the English title). Plain game English; bloom meter and plant stay the miss metaphor.
 
 ### Why this direction
 
@@ -92,7 +92,7 @@ Paper field + ink rules + one quiet leaf art panel. English product name with **
 ### Direction notes (locked for implementation)
 
 - **Paper field** — near-white / warm paper page; deeper leaf wash only on the art panel.
-- **Bilingual brand** — Wilting Flower + 花兒也謝了; no extra 花 chop that repeats the title.
+- **Bilingual brand** — Wilting Flower + vertical **花兒也謝了** only; no horizontal Chinese under the English title; no 花 chop.
 - **Web-first splits** — plant/art left or right; copy and controls on the paper side.
 - **Bloom meter** — six petal dots with the plant stage.
 - **Plain English** — Host a room / Join with a code; miss = bloom; round end says wilted or word found.

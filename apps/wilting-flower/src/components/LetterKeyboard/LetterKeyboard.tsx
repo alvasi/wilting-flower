@@ -11,6 +11,8 @@ const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
 export type LetterKeyboardProps = {
   guessedLetters?: readonly string[]
   disabled?: boolean
+  /** Setter watch mode: show tried letters without accepting presses. */
+  readOnly?: boolean
   onGuess?: (letter: string) => void
   className?: string
 }
@@ -18,6 +20,7 @@ export type LetterKeyboardProps = {
 export function LetterKeyboard({
   guessedLetters = [],
   disabled = false,
+  readOnly = false,
   onGuess,
   className,
 }: LetterKeyboardProps) {
@@ -27,7 +30,8 @@ export function LetterKeyboard({
     <div
       className={[styles.keyboard, className].filter(Boolean).join(' ')}
       role="group"
-      aria-label="Letter keyboard"
+      aria-label={readOnly ? 'Tried letters' : 'Letter keyboard'}
+      data-readonly={readOnly ? 'true' : 'false'}
     >
       {LETTERS.map((letter) => (
         <LetterKey
@@ -35,6 +39,7 @@ export function LetterKeyboard({
           letter={letter}
           used={used.has(letter)}
           disabled={disabled}
+          readOnly={readOnly}
           onPress={onGuess}
         />
       ))}

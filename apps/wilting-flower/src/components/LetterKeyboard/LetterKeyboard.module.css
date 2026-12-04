@@ -39,8 +39,15 @@
     color var(--duration-fast) ease;
 }
 
-.key[data-used='true'] .keyFace,
-.key:disabled .keyFace {
+/* Used guesses — muted. Read-only unused keys keep full ink so setters can
+   still tell which letters have been tried on the desktop board. */
+.key[data-used='true'] .keyFace {
+  background: transparent;
+  color: var(--color-muted);
+  border-color: color-mix(in srgb, var(--color-ink) 12%, transparent);
+}
+
+.key:disabled:not([data-used='true']):not([data-readonly='true']) .keyFace {
   background: transparent;
   color: var(--color-muted);
   border-color: color-mix(in srgb, var(--color-ink) 12%, transparent);

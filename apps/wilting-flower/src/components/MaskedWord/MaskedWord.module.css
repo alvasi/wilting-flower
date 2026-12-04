@@ -2,24 +2,46 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.65rem;
+  align-items: flex-end;
+  column-gap: 0;
+  row-gap: var(--space-md);
   margin: 0;
   width: 100%;
   font-family: var(--font-display);
-  font-size: clamp(1.65rem, 3.2vw, 2.15rem);
+  font-size: clamp(1.35rem, 3.2vw, 2.15rem);
   font-weight: var(--font-weight-bold);
   letter-spacing: 0;
+}
+
+/* Keep each space glued to the following word so wraps happen between words. */
+.wordGroup {
+  display: inline-flex;
+  align-items: flex-end;
+  max-width: 100%;
+}
+
+.word {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  gap: clamp(0.28rem, 1.4vw, 0.65rem);
+  max-width: 100%;
+  --letters: 8;
 }
 
 .slot {
   display: inline-flex;
   align-items: flex-end;
   justify-content: center;
+  flex: 0 1 1.35em;
   width: 1.35em;
+  min-width: 0.7em;
+  max-width: 1.35em;
   min-height: 1.55em;
   padding: 0 0 0.2rem;
   border-bottom: 2px solid var(--color-ink);
   color: var(--color-ink);
+  box-sizing: border-box;
 }
 
 .slot[data-blank='true'] {
@@ -28,9 +50,9 @@
 
 .space {
   display: inline-block;
+  flex: 0 0 0.85em;
   width: 0.85em;
   min-height: 1.55em;
-  flex-shrink: 0;
 }
 
 .empty {

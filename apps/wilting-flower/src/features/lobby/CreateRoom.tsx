@@ -28,18 +28,19 @@ export function CreateRoom({ onSession }: CreateRoomProps) {
   }
 
   return (
-    <section className={styles.panel}>
-      <h2>Create a room</h2>
-      <p className={styles.lead}>Open a session and share the code with a friend.</p>
+    <section className={styles.panel} aria-labelledby="create-title">
+      <h2 id="create-title">Host a game</h2>
+      <p className={styles.lead}>Pick a name. You’ll get a code to share.</p>
       <form className={styles.form} onSubmit={onSubmit}>
         <TextField
-          label="Display name"
+          label="Your name"
           name="create-name"
           value={name}
           onChange={(e) => setName(e.target.value)}
           maxLength={32}
           required
           autoComplete="nickname"
+          placeholder="Maya"
         />
         {error ? <p className={styles.error}>{error}</p> : null}
         <GameButton type="submit" disabled={busy || !name.trim()}>

@@ -29,18 +29,19 @@ export function JoinRoom({ onSession }: JoinRoomProps) {
   }
 
   return (
-    <section className={styles.panel}>
-      <h2>Join a room</h2>
-      <p className={styles.lead}>Enter the four-character code from your friend.</p>
+    <section className={styles.panel} aria-labelledby="join-title">
+      <h2 id="join-title">Join friends</h2>
+      <p className={styles.lead}>Name plus their four-character code.</p>
       <form className={styles.form} onSubmit={onSubmit}>
         <TextField
-          label="Display name"
+          label="Your name"
           name="join-name"
           value={name}
           onChange={(e) => setName(e.target.value)}
           maxLength={32}
           required
           autoComplete="nickname"
+          placeholder="Leo"
         />
         <TextField
           label="Room code"
@@ -51,6 +52,7 @@ export function JoinRoom({ onSession }: JoinRoomProps) {
           required
           autoCapitalize="characters"
           spellCheck={false}
+          placeholder="K7MP"
           hint="Four characters"
         />
         {error ? <p className={styles.error}>{error}</p> : null}

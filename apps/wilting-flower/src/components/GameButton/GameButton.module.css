@@ -8,11 +8,14 @@
   padding: var(--control-pad-y) var(--control-pad-x);
   border-radius: var(--radius-pill);
   border: var(--control-border-width) solid transparent;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: var(--text-base);
   font-weight: var(--font-weight-semibold);
   cursor: pointer;
-  transition: transform 120ms ease, filter 120ms ease;
+  transition:
+    transform var(--duration-fast) ease,
+    filter var(--duration-fast) ease,
+    background var(--duration-fast) ease;
 }
 
 .button:disabled {
@@ -22,6 +25,7 @@
 
 .button:not(:disabled):hover {
   filter: brightness(1.04);
+  transform: translateY(-1px);
 }
 
 .button:not(:disabled):active {
@@ -31,19 +35,19 @@
 .primary {
   background: var(--color-accent);
   color: var(--color-on-accent);
-  border-color: color-mix(in srgb, var(--color-ink) 20%, var(--color-accent));
+  border-color: color-mix(in srgb, var(--color-ink) 12%, var(--color-accent));
 }
 
 .secondary {
   background: var(--color-petal);
   color: var(--color-ink);
-  border-color: var(--color-stem);
+  border-color: color-mix(in srgb, var(--color-petal-deep) 50%, transparent);
 }
 
 .ghost {
   background: transparent;
   color: var(--color-accent);
-  border-color: color-mix(in srgb, var(--color-accent) 45%, transparent);
+  border-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
 }
 
 .label {

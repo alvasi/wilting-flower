@@ -17,8 +17,8 @@
   min-height: var(--control-height);
   padding: var(--control-pad-y-sm) var(--control-pad-x-sm);
   border-radius: var(--radius-lg);
-  border: var(--control-border-width) solid var(--color-stem);
-  background: color-mix(in srgb, var(--color-bg) 88%, #fff);
+  border: var(--control-border-width) solid color-mix(in srgb, var(--color-stem) 45%, transparent);
+  background: color-mix(in srgb, var(--color-surface) 90%, #fff);
   color: var(--color-ink);
   font-family: var(--font-body);
   font-size: var(--text-base);
@@ -27,6 +27,7 @@
 .input:focus {
   outline: var(--focus-ring-width) solid var(--color-petal);
   outline-offset: var(--focus-ring-offset);
+  border-color: var(--color-petal-deep);
 }
 
 .hint {

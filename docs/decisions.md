@@ -33,6 +33,8 @@ A simple log of choices and why we made them. Add new bullets under the right ca
 ## Visual design and art
 
 - **Shared design tokens for space, type, radius, and controls** — components use `--space-*`, `--text-*`, `--radius-*`, `--control-*` so the UI stays consistent when art and screens evolve (`apps/wilting-flower/src/styles/tokens.css`).
+- **Orchard mist palette (leaf + blossom)** — cool field greens with rose petals; avoid generic cream/terracotta AI defaults.
+- **Lobby is product, not scaffold** — brand + plant + one create/join mode; component gallery only in local `import.meta.env.DEV`.
 - **Orchard flower drops instead of hangman** — each miss drops a bloom; exhausted guesses wilt the whole plant.
 - **Seven still stages (0–6)** — stage art follows `wrong_guesses`; transparent, square-ish frames.
 - **Frame-by-frame sprite sheets for motion** — hand-drawn drop/wilt; plant stills hold the pose before/after.

@@ -1,23 +1,23 @@
 /*
-  Shared design tokens. Screens and components reference these names only.
-  Orchard plant stage art lives in src/assets/flower/.
-
-  Name a token by its job (--space-md, --color-petal), not by a one-off paint.
-  Layout unique to one screen can stay in that screen’s CSS module; shared
-  rhythm, type, and control chrome belong here.
+  Shared design tokens. Orchard mist palette — leaf, blossom, soft field.
+  Name tokens by job (--color-petal), not by a one-off paint.
 */
 
 :root {
-  /* Color */
-  --color-bg: #f6f1ea;
-  --color-ink: #2a2420;
-  --color-accent: #8c4a3a;
-  --color-miss: #9b3d3d;
-  --color-stem: #3f6b4a;
-  --color-petal: #c47b84;
-  --color-on-accent: #fff8f2;
+  /* Color — cool orchard field, not cream/terracotta */
+  --color-bg: #e7efe8;
+  --color-bg-deep: #d3e0d6;
+  --color-ink: #15261c;
+  --color-accent: #1f5c40;
+  --color-miss: #b33a4a;
+  --color-stem: #2f6b4a;
+  --color-petal: #e8919a;
+  --color-petal-deep: #d46b78;
+  --color-on-accent: #f4faf5;
+  --color-surface: color-mix(in srgb, #ffffff 72%, var(--color-bg));
+  --color-wash: color-mix(in srgb, var(--color-petal) 18%, transparent);
 
-  /* Space (padding, gap, margin) */
+  /* Space */
   --space-2xs: 0.25rem;
   --space-xs: 0.35rem;
   --space-sm: 0.5rem;
@@ -28,21 +28,22 @@
 
   /* Radius */
   --radius-sm: 0.45rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.65rem;
-  --radius-xl: 0.75rem;
+  --radius-md: 0.55rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
   --radius-pill: 999px;
 
   /* Type */
-  --font-body: "Source Sans 3", "Segoe UI", sans-serif;
+  --font-body: "Manrope", "Segoe UI", sans-serif;
   --font-display: "Fraunces", "Palatino Linotype", serif;
   --text-xs: 0.75rem;
   --text-sm: 0.85rem;
-  --text-md: 0.9rem;
-  --text-base: 1rem;
-  --text-lg: 1.05rem;
+  --text-md: 0.95rem;
+  --text-base: 1.05rem;
+  --text-lg: 1.15rem;
   --text-xl: clamp(1.5rem, 6vw, 2rem);
-  --text-2xl: clamp(2rem, 8vw, 2.75rem);
+  --text-2xl: clamp(2.1rem, 8vw, 3rem);
+  --text-brand: clamp(2.6rem, 10vw, 4rem);
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
@@ -50,33 +51,43 @@
   --letter-mask: 0.08em;
 
   /* Controls */
-  --control-height: 2.75rem;
-  --control-height-sm: 2.5rem;
+  --control-height: 2.85rem;
+  --control-height-sm: 2.55rem;
   --control-pad-x: var(--space-lg);
-  --control-pad-y: 0.65rem;
-  --control-pad-x-sm: 0.85rem;
-  --control-pad-y-sm: 0.55rem;
-  --control-border-width: 2px;
+  --control-pad-y: 0.7rem;
+  --control-pad-x-sm: 0.9rem;
+  --control-pad-y-sm: 0.6rem;
+  --control-border-width: 1.5px;
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
 
   /* Layout */
-  --layout-max-width: 40rem;
-  --plant-max-width: 14rem;
+  --layout-max-width: 26rem;
+  --plant-max-width: 12rem;
   --mask-slot-min-width: 1.6rem;
-  --line-height-body: 1.5;
+  --line-height-body: 1.55;
 
-  color-scheme: light dark;
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-med: 480ms;
+
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-bg: #1c1917;
-    --color-ink: #f3ece4;
-    --color-accent: #d4a394;
+    --color-bg: #121c16;
+    --color-bg-deep: #0c140f;
+    --color-ink: #e7f2ea;
+    --color-accent: #8fbf9a;
     --color-miss: #e08b8b;
-    --color-stem: #8fbf9a;
+    --color-stem: #6fa882;
     --color-petal: #e3a8ae;
-    --color-on-accent: #1c1917;
+    --color-petal-deep: #d48a94;
+    --color-on-accent: #102016;
+    --color-surface: color-mix(in srgb, #1a2820 85%, #000);
+    --color-wash: color-mix(in srgb, var(--color-petal) 12%, transparent);
+    color-scheme: dark;
   }
 }

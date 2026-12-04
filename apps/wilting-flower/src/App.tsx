@@ -2,7 +2,7 @@
 // Create/join return SessionResponse; App keeps player_id + code and shows Room.
 
 import { useState } from 'react'
-import { OrchardPlant } from './components/index.ts'
+import { BloomMeter, OrchardPlant } from './components/index.ts'
 import { CreateRoom } from './features/lobby/CreateRoom.tsx'
 import { JoinRoom } from './features/lobby/JoinRoom.tsx'
 import { Room } from './features/room/Room.tsx'
@@ -15,18 +15,27 @@ type Session = {
   code: string
 }
 
-type LobbyMode = 'create' | 'join'
+type LobbyMode = 'create' | 'join' | null
 
 export default function App() {
   const [session, setSession] = useState<Session | null>(null)
-  const [mode, setMode] = useState<LobbyMode>('create')
+  const [mode, setMode] = useState<LobbyMode>(null)
 
   function onSession(next: SessionResponse) {
     setSession({ playerId: next.player_id, code: next.room.code })
   }
 
+  const plantBlock = (
+    <>
+      <div className={styles.plant}>
+        <OrchardPlant wrongGuesses={0} animateMisses={false} />
+      </div>
+      <BloomMeter bloomsLeft={6} />
+    </>
+  )
+
   return (
-    <div className={styles.shell}>
+    <div className={session ? styles.shellRoom : styles.shellLobby}>
       {session ? (
         <Room
           code={session.code}
@@ -34,48 +43,75 @@ export default function App() {
           onLeave={() => setSession(null)}
         />
       ) : (
-        <>
-          <header className={styles.hero}>
-            <p className={styles.brand}>Wilting Flower</p>
-            <div className={styles.plant} aria-hidden>
-              <OrchardPlant wrongGuesses={0} animateMisses={false} />
-            </div>
-            <p className={styles.tagline}>
-              Two friends. One word. Each miss drops a bloom — six and the orchard
-              wilts.
-            </p>
-          </header>
+        <div className={styles.lobby}>
+          <aside className={styles.vstrip} aria-label="花兒也謝了">
+            <p className={styles.zhTitle}>花兒也謝了</p>
+          </aside>
 
-          <div className={styles.modes} role="group" aria-label="Room actions">
-            <button
-              type="button"
-              className={styles.mode}
-              aria-pressed={mode === 'create'}
-              onClick={() => setMode('create')}
-            >
-              Create a room
-            </button>
-            <button
-              type="button"
-              className={styles.mode}
-              aria-pressed={mode === 'join'}
-              onClick={() => setMode('join')}
-            >
-              Join a room
-            </button>
+          <div className={styles.lobbyMain}>
+            <section className={styles.copyPane}>
+              <p className={styles.eyebrow}>Orchard game · Two players</p>
+
+              <div className={styles.copyBody}>
+                <div className={styles.brandRow}>
+                  <p className={styles.zhTitleMobile}>花兒也謝了</p>
+                  <h1 className={styles.brand}>
+                    Wilting
+                    <br />
+                    Flower
+                  </h1>
+                </div>
+
+                <div className={styles.mobileArt}>{plantBlock}</div>
+
+                <p className={styles.tagline}>
+                  Guess your friend’s secret word. Each wrong letter drops a bloom
+                  from the plant. Lose all six, and it wilts.
+                </p>
+
+                {mode === null ? (
+                  <div className={styles.actions} role="group" aria-label="Room actions">
+                    <button
+                      type="button"
+                      className={styles.ink}
+                      onClick={() => setMode('create')}
+                    >
+                      Host a room
+                    </button>
+                    <button
+                      type="button"
+                      className={styles.inkGhost}
+                      onClick={() => setMode('join')}
+                    >
+                      Join with a code
+                    </button>
+                  </div>
+                ) : (
+                  <div className={styles.panelWrap}>
+                    <button
+                      type="button"
+                      className={styles.back}
+                      onClick={() => setMode(null)}
+                    >
+                      ← Back
+                    </button>
+                    {mode === 'create' ? (
+                      <CreateRoom onSession={onSession} />
+                    ) : (
+                      <JoinRoom onSession={onSession} />
+                    )}
+                  </div>
+                )}
+              </div>
+
+              <p className={styles.footnote}>No accounts · roles swap each round</p>
+            </section>
+
+            <aside className={styles.artPane}>{plantBlock}</aside>
           </div>
-
-          <div className={styles.panelWrap}>
-            {mode === 'create' ? (
-              <CreateRoom onSession={onSession} />
-            ) : (
-              <JoinRoom onSession={onSession} />
-            )}
-          </div>
-
-          {import.meta.env.DEV ? <ComponentGallery /> : null}
-        </>
+        </div>
       )}
+      {!session && import.meta.env.DEV ? <ComponentGallery /> : null}
     </div>
   )
 }

@@ -1,18 +1,93 @@
-.shell {
-  max-width: var(--layout-max-width);
-  margin: 0 auto;
-  padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+.shellLobby {
   min-height: 100dvh;
 }
 
-.hero {
+.shellRoom {
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
+}
+
+.lobby {
+  display: flex;
+  min-height: 100dvh;
+  width: 100%;
+  background: var(--color-bg);
+  overflow: hidden;
+}
+
+.vstrip {
+  flex: 0 0 var(--vstrip-width);
+  display: flex;
   align-items: center;
-  text-align: center;
-  gap: var(--space-md);
-  padding: var(--space-lg) 0 var(--space-xl);
+  justify-content: center;
+  border-right: 1px solid var(--color-ink);
+  background: var(--color-bg);
+  padding: var(--space-xl) 0;
+}
+
+.zhTitle {
+  margin: 0;
+  writing-mode: vertical-rl;
+  font-family: var(--font-calligraphy);
+  font-size: 1.05rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-calligraphy);
+  line-height: 1;
+  color: var(--color-ink);
+}
+
+.zhTitleMobile {
+  display: none;
+  margin: 0;
+  writing-mode: vertical-rl;
+  font-family: var(--font-calligraphy);
+  font-size: 0.95rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-calligraphy);
+  line-height: 1;
+  color: var(--color-ink);
+}
+
+.lobbyMain {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(20rem, 1.05fr) minmax(16rem, 1fr);
+  min-width: 0;
+}
+
+.copyPane {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  padding: clamp(1.75rem, 4vw, 3rem) clamp(1.75rem, 5vw, 3.5rem);
+  border-right: 1px solid var(--color-ink);
   animation: rise var(--duration-med) var(--ease-out) both;
+}
+
+.eyebrow,
+.footnote {
+  margin: 0;
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.copyBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  flex: 1;
+  justify-content: center;
+}
+
+.brandRow {
+  display: flex;
+  gap: var(--space-md);
+  align-items: flex-start;
 }
 
 .brand {
@@ -20,83 +95,93 @@
   font-family: var(--font-display);
   font-size: var(--text-brand);
   font-weight: var(--font-weight-bold);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  color: var(--color-accent);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  color: var(--color-ink);
 }
 
 .tagline {
   margin: 0;
-  max-width: 22rem;
-  font-size: var(--text-md);
-  color: color-mix(in srgb, var(--color-ink) 72%, transparent);
+  max-width: 26rem;
+  font-size: var(--text-lg);
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--color-ink) 88%, transparent);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.ink,
+.inkGhost {
+  appearance: none;
+  min-height: var(--control-height);
+  padding: 0 1.25rem;
+  border: var(--control-border-width) solid var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-eyebrow);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.ink {
+  background: var(--color-ink);
+  color: var(--color-on-accent);
+}
+
+.inkGhost {
+  background: transparent;
+  color: var(--color-ink);
+}
+
+.back {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  padding: 0;
+  margin-bottom: var(--space-sm);
+  cursor: pointer;
+  text-align: left;
+}
+
+.panelWrap {
+  animation: rise var(--duration-fast) var(--ease-out) both;
+}
+
+.artPane {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  padding: var(--space-xl);
+  background: var(--color-bg-deep);
+}
+
+.mobileArt {
+  display: none;
 }
 
 .plant {
-  margin: var(--space-sm) 0;
   animation: sway 5.5s var(--ease-out) infinite alternate;
+  max-width: 13.5rem;
+  width: 100%;
 }
 
 .plant :global(figure) {
   gap: 0;
 }
 
-.plant :global(img) {
-  border: none;
-  background: transparent;
-  border-radius: 0;
-  filter: drop-shadow(0 12px 24px color-mix(in srgb, var(--color-stem) 22%, transparent));
-}
-
-.plant :global(figcaption) {
-  display: none;
-}
-
-.modes {
-  display: flex;
-  justify-content: center;
-  gap: var(--space-sm);
-  margin: var(--space-md) 0 var(--space-lg);
-  animation: rise var(--duration-med) var(--ease-out) 80ms both;
-}
-
-.mode {
-  appearance: none;
-  border: var(--control-border-width) solid color-mix(in srgb, var(--color-stem) 35%, transparent);
-  background: var(--color-surface);
-  color: var(--color-ink);
-  border-radius: var(--radius-pill);
-  min-height: 2.4rem;
-  padding: 0.4rem 1.1rem;
-  font-family: var(--font-body);
-  font-weight: var(--font-weight-semibold);
-  font-size: var(--text-sm);
-  cursor: pointer;
-  transition:
-    background var(--duration-fast) ease,
-    border-color var(--duration-fast) ease,
-    color var(--duration-fast) ease,
-    transform var(--duration-fast) ease;
-}
-
-.mode[aria-pressed='true'] {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: var(--color-on-accent);
-}
-
-.mode:hover {
-  transform: translateY(-1px);
-}
-
-.panelWrap {
-  animation: rise var(--duration-med) var(--ease-out) 120ms both;
-}
-
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -106,9 +191,69 @@
 
 @keyframes sway {
   from {
-    transform: rotate(-1.2deg) translateY(0);
+    transform: rotate(-1deg) translateY(0);
   }
   to {
-    transform: rotate(1.4deg) translateY(-4px);
+    transform: rotate(1.2deg) translateY(-4px);
+  }
+}
+
+@media (max-width: 820px) {
+  .lobby {
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+
+  .vstrip {
+    display: none;
+  }
+
+  .zhTitleMobile {
+    display: block;
+    padding-top: 0.25rem;
+  }
+
+  .lobbyMain {
+    grid-template-columns: 1fr;
+  }
+
+  .copyPane {
+    border-right: none;
+    flex: 1;
+    padding: 1.35rem 1.35rem 1.75rem;
+  }
+
+  .artPane {
+    display: none;
+  }
+
+  .mobileArt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-sm) 0;
+  }
+
+  .mobileArt .plant {
+    max-width: 10rem;
+  }
+
+  .tagline {
+    font-size: var(--text-md);
+  }
+
+  .actions {
+    flex-direction: column;
+    margin-top: auto;
+  }
+
+  .ink,
+  .inkGhost {
+    width: 100%;
+  }
+
+  .footnote {
+    display: none;
   }
 }

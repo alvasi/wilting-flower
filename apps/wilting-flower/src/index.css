@@ -1,6 +1,6 @@
 @import "./styles/tokens.css";
 
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;700&display=swap");
 
 *,
 *::before,
@@ -16,19 +16,14 @@ body {
   line-height: var(--line-height-body);
   color: var(--color-ink);
   background-color: var(--color-bg);
-  background-image:
-    radial-gradient(ellipse 80% 55% at 50% -10%, var(--color-wash), transparent 70%),
-    radial-gradient(ellipse 60% 40% at 100% 20%, color-mix(in srgb, var(--color-stem) 12%, transparent), transparent 55%),
-    radial-gradient(ellipse 50% 35% at 0% 80%, color-mix(in srgb, var(--color-bg-deep) 80%, transparent), transparent 50%);
-  background-attachment: fixed;
 }
 
 h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-accent);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-ink);
 }
 
 button,

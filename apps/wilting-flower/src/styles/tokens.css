@@ -1,21 +1,25 @@
 /*
-  Shared design tokens. Orchard mist palette — leaf, blossom, soft field.
+  Shared design tokens. Calligraphy chic — paper field, ink rules, leaf art panel.
   Name tokens by job (--color-petal), not by a one-off paint.
 */
 
 :root {
-  /* Color — cool orchard field, not cream/terracotta */
-  --color-bg: #e7efe8;
-  --color-bg-deep: #d3e0d6;
-  --color-ink: #15261c;
-  --color-accent: #1f5c40;
-  --color-miss: #b33a4a;
-  --color-stem: #2f6b4a;
-  --color-petal: #e8919a;
-  --color-petal-deep: #d46b78;
-  --color-on-accent: #f4faf5;
-  --color-surface: color-mix(in srgb, #ffffff 72%, var(--color-bg));
-  --color-wash: color-mix(in srgb, var(--color-petal) 18%, transparent);
+  /* Color — warm paper page; leaf wash only on art panels */
+  --color-bg: #f7f6f2;
+  --color-bg-deep: #e4e7e1;
+  --color-paper-deep: #f7f6f2;
+  --color-ink: #1a1814;
+  --color-accent: #1a1814;
+  --color-miss: #9c3b3b;
+  --color-stem: #4a5a48;
+  --color-petal: #c97b84;
+  --color-petal-deep: #b5656f;
+  --color-on-accent: #f6f4ef;
+  --color-surface: #ffffff;
+  --color-surface-strong: #ffffff;
+  --color-wash: color-mix(in srgb, var(--color-petal) 12%, transparent);
+  --color-border: color-mix(in srgb, var(--color-ink) 22%, transparent);
+  --color-muted: #5c574e;
 
   /* Space */
   --space-2xs: 0.25rem;
@@ -26,45 +30,51 @@
   --space-xl: 2rem;
   --space-2xl: 3rem;
 
-  /* Radius */
-  --radius-sm: 0.45rem;
-  --radius-md: 0.55rem;
-  --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
+  /* Radius — ink bars; soft only for bloom dots */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.35rem;
+  --radius-lg: 0.45rem;
+  --radius-xl: 0.55rem;
+  --radius-control: 0;
   --radius-pill: 999px;
 
   /* Type */
   --font-body: "Manrope", "Segoe UI", sans-serif;
   --font-display: "Fraunces", "Palatino Linotype", serif;
+  --font-calligraphy: "Noto Serif SC", "Songti SC", "SimSun", serif;
   --text-xs: 0.75rem;
   --text-sm: 0.85rem;
   --text-md: 0.95rem;
   --text-base: 1.05rem;
   --text-lg: 1.15rem;
-  --text-xl: clamp(1.5rem, 6vw, 2rem);
-  --text-2xl: clamp(2.1rem, 8vw, 3rem);
-  --text-brand: clamp(2.6rem, 10vw, 4rem);
+  --text-xl: clamp(1.5rem, 4vw, 2rem);
+  --text-2xl: clamp(2.1rem, 5vw, 2.75rem);
+  --text-brand: clamp(2.75rem, 6.5vw, 3.5rem);
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
-  --letter-room-code: 0.28em;
+  --letter-room-code: 0.22em;
   --letter-mask: 0.08em;
+  --letter-eyebrow: 0.1em;
+  --letter-calligraphy: 0.28em;
 
   /* Controls */
-  --control-height: 2.85rem;
-  --control-height-sm: 2.55rem;
+  --control-height: 2.9rem;
+  --control-height-sm: 2.35rem;
   --control-pad-x: var(--space-lg);
   --control-pad-y: 0.7rem;
   --control-pad-x-sm: 0.9rem;
-  --control-pad-y-sm: 0.6rem;
+  --control-pad-y-sm: 0.55rem;
   --control-border-width: 1.5px;
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
 
-  /* Layout */
-  --layout-max-width: 26rem;
-  --plant-max-width: 12rem;
-  --mask-slot-min-width: 1.6rem;
+  /* Layout — full-bleed web board; copy keeps its own measure */
+  --layout-max-width: 100%;
+  --layout-narrow: 26rem;
+  --plant-max-width: 14rem;
+  --mask-slot-min-width: 1.75rem;
+  --vstrip-width: 3.6rem;
   --line-height-body: 1.55;
 
   /* Motion */
@@ -75,19 +85,4 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: #121c16;
-    --color-bg-deep: #0c140f;
-    --color-ink: #e7f2ea;
-    --color-accent: #8fbf9a;
-    --color-miss: #e08b8b;
-    --color-stem: #6fa882;
-    --color-petal: #e3a8ae;
-    --color-petal-deep: #d48a94;
-    --color-on-accent: #102016;
-    --color-surface: color-mix(in srgb, #1a2820 85%, #000);
-    --color-wash: color-mix(in srgb, var(--color-petal) 12%, transparent);
-    color-scheme: dark;
-  }
-}
+/* Paper-field calligraphy stays light — no dark-scheme flip. */

@@ -1,7 +1,9 @@
 /**
  * Displays the server masked_word (e.g. "_A__E") as spaced letter slots.
+ * Words without spaces stay on one line; phrases may wrap only at spaces.
  */
 
+import type { CSSProperties } from 'react'
 import styles from './MaskedWord.module.css'
 
 export type MaskedWordProps = {
@@ -18,30 +20,34 @@ export function MaskedWord({ maskedWord, className }: MaskedWordProps) {
     )
   }
 
-  const chars = maskedWord.split('')
+  const words = maskedWord.split(' ')
 
   return (
     <p
       className={[styles.root, className].filter(Boolean).join(' ')}
       aria-label={`Word: ${maskedWord}`}
     >
-      {chars.map((ch, i) =>
-        ch === ' ' ? (
+      {words.map((word, wordIndex) => (
+        <span key={`w-${wordIndex}`} className={styles.wordGroup}>
+          {wordIndex > 0 ? (
+            <span className={styles.space} aria-hidden="true" />
+          ) : null}
           <span
-            key={`space-${i}`}
-            className={styles.space}
-            aria-hidden="true"
-          />
-        ) : (
-          <span
-            key={`${ch}-${i}`}
-            className={styles.slot}
-            data-blank={ch === '_' ? 'true' : 'false'}
+            className={styles.word}
+            style={{ '--letters': Math.max(word.length, 1) } as CSSProperties}
           >
-            {ch === '_' ? '·' : ch}
+            {word.split('').map((ch, i) => (
+              <span
+                key={`${ch}-${i}`}
+                className={styles.slot}
+                data-blank={ch === '_' ? 'true' : 'false'}
+              >
+                {ch === '_' ? '·' : ch}
+              </span>
+            ))}
           </span>
-        ),
-      )}
+        </span>
+      ))}
     </p>
   )
 }

@@ -32,6 +32,8 @@ export type OrchardPlantProps = {
   maxWrong?: number
   /** Play drop/wilt sprite when wrongGuesses increases. Default true. */
   animateMisses?: boolean
+  /** Show bloom/miss caption under the plant. Default false for product UI. */
+  showCaption?: boolean
   className?: string
   onMissAnimationComplete?: () => void
 }
@@ -40,6 +42,7 @@ export function OrchardPlant({
   wrongGuesses,
   maxWrong = 6,
   animateMisses = true,
+  showCaption = false,
   className,
   onMissAnimationComplete,
 }: OrchardPlantProps) {
@@ -119,18 +122,20 @@ export function OrchardPlant({
           />
         ) : null}
       </div>
-      <figcaption className={styles.caption}>
-        {wilted
-          ? 'Plant wilted'
-          : pending
-            ? pending === 'wilt'
-              ? 'Wilting…'
-              : 'Flower dropping…'
-            : `${bloomsLeft} bloom${bloomsLeft === 1 ? '' : 's'} left`}
-        <span className={styles.meta}>
-          {target}/{maxWrong} misses
-        </span>
-      </figcaption>
+      {showCaption ? (
+        <figcaption className={styles.caption}>
+          {wilted
+            ? 'Plant wilted'
+            : pending
+              ? pending === 'wilt'
+                ? 'Wilting…'
+                : 'Flower dropping…'
+              : `${bloomsLeft} bloom${bloomsLeft === 1 ? '' : 's'} left`}
+          <span className={styles.meta}>
+            {target}/{maxWrong} misses
+          </span>
+        </figcaption>
+      ) : null}
     </figure>
   )
 }

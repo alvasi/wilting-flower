@@ -2,7 +2,7 @@
 
 ## Still stages (SVG)
 
-Replace these placeholder SVGs with final drawings. `OrchardPlant` picks a file from `wrong_guesses` (0–6) **after** any miss animation finishes.
+Replace these interim silhouette SVGs with final drawings. Current files are intentional stand-ins (transparent, no debug labels). `OrchardPlant` picks a file from `wrong_guesses` (0–6) **after** any miss animation finishes.
 
 | File | Stage | Meaning |
 |------|-------|---------|

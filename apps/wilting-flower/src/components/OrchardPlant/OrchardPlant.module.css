@@ -9,15 +9,22 @@
 .stage {
   position: relative;
   width: min(100%, var(--plant-max-width));
+  padding: var(--space-sm);
+  border-radius: var(--radius-xl);
+  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  box-shadow:
+    0 1px 0 color-mix(in srgb, #fff 55%, transparent) inset,
+    0 10px 28px color-mix(in srgb, var(--color-stem) 12%, transparent);
 }
 
 .art {
   width: 100%;
   height: auto;
   display: block;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   border: none;
   background: transparent;
+  filter: drop-shadow(0 8px 16px color-mix(in srgb, var(--color-stem) 18%, transparent));
 }
 
 .fx {

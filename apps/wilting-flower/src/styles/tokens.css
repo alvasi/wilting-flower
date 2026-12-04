@@ -8,14 +8,18 @@
   --color-bg: #e7efe8;
   --color-bg-deep: #d3e0d6;
   --color-ink: #15261c;
-  --color-accent: #1f5c40;
+  --color-accent: #1a4f37;
   --color-miss: #b33a4a;
   --color-stem: #2f6b4a;
   --color-petal: #e8919a;
   --color-petal-deep: #d46b78;
   --color-on-accent: #f4faf5;
-  --color-surface: color-mix(in srgb, #ffffff 72%, var(--color-bg));
-  --color-wash: color-mix(in srgb, var(--color-petal) 18%, transparent);
+  --color-surface: color-mix(in srgb, #ffffff 86%, var(--color-bg));
+  --color-surface-strong: color-mix(in srgb, #ffffff 94%, var(--color-bg));
+  --color-wash: color-mix(in srgb, var(--color-petal) 16%, transparent);
+  --color-border: color-mix(in srgb, var(--color-stem) 22%, transparent);
+  --shadow-soft: 0 10px 28px color-mix(in srgb, var(--color-stem) 12%, transparent);
+  --shadow-lift: 0 14px 36px color-mix(in srgb, var(--color-stem) 16%, transparent);
 
   /* Space */
   --space-2xs: 0.25rem;
@@ -86,8 +90,12 @@
     --color-petal: #e3a8ae;
     --color-petal-deep: #d48a94;
     --color-on-accent: #102016;
-    --color-surface: color-mix(in srgb, #1a2820 85%, #000);
+    --color-surface: color-mix(in srgb, #1a2820 88%, #000);
+    --color-surface-strong: color-mix(in srgb, #223229 90%, #000);
     --color-wash: color-mix(in srgb, var(--color-petal) 12%, transparent);
+    --color-border: color-mix(in srgb, var(--color-stem) 28%, transparent);
+    --shadow-soft: 0 10px 28px color-mix(in srgb, #000 35%, transparent);
+    --shadow-lift: 0 14px 36px color-mix(in srgb, #000 42%, transparent);
     color-scheme: dark;
   }
 }

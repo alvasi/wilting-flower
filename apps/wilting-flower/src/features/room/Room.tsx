@@ -106,16 +106,19 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
       seat: 'host' as const,
       active: room.you_are === 'host',
     },
-    ...(room.guest
-      ? [
-          {
-            name: room.guest.name,
-            wins: room.guest.wins,
-            seat: 'guest' as const,
-            active: room.you_are === 'guest',
-          },
-        ]
-      : []),
+    room.guest
+      ? {
+          name: room.guest.name,
+          wins: room.guest.wins,
+          seat: 'guest' as const,
+          active: room.you_are === 'guest',
+        }
+      : {
+          name: '',
+          wins: 0,
+          seat: 'guest' as const,
+          empty: true,
+        },
   ]
 
   function onSubmitWord(event: FormEvent) {
@@ -130,14 +133,15 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
   }
 
   return (
-    <section className={styles.root}>
+    <section className={styles.root} data-waiting={waitingForOpponent ? 'true' : 'false'}>
       <header className={styles.header}>
         <div>
           <p className={styles.meta}>
-            Room {room.code}
-            {round ? ` · Round ${round.number}` : null}
+            {waitingForOpponent
+              ? 'Wilting Flower'
+              : `Round ${round?.number ?? 1}`}
           </p>
-          <h2>{waitingForOpponent ? 'Waiting for a friend' : 'Play'}</h2>
+          <h2>{waitingForOpponent ? 'Invite a friend' : 'Play'}</h2>
         </div>
         <GameButton variant="ghost" type="button" onClick={onLeave}>
           Leave
@@ -145,86 +149,94 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
       </header>
 
       {waitingForOpponent ? (
-        <RoomCodeDisplay
-          code={room.code}
-          onCopy={() => {
-            void navigator.clipboard?.writeText(room.code)
-          }}
-        />
-      ) : null}
-
-      {room.your_role && opponent ? (
-        <OrientationBar
-          role={room.your_role}
-          opponentName={opponent}
-          waiting={Boolean(idleWaiting || waitingForOpponent)}
-        />
-      ) : null}
-
-      <ScoreBoard players={players} />
-
-      {round ? (
-        <OrchardPlant
-          wrongGuesses={round.wrong_guesses}
-          maxWrong={round.max_wrong_guesses}
-        />
-      ) : null}
-
-      {round && !waitingForOpponent ? (
-        <MaskedWord maskedWord={round.masked_word} />
-      ) : null}
-
-      {isSetter && awaitingWord ? (
-        <form className={styles.form} onSubmit={onSubmitWord}>
-          <TextField
-            label="Secret word"
-            name="secret-word"
-            value={word}
-            onChange={(e) => setWordInput(e.target.value.toUpperCase())}
-            maxLength={32}
-            hint="Letters only — your opponent will not see this"
-            autoComplete="off"
-            spellCheck={false}
-            required
-          />
-          <GameButton type="submit" disabled={busy || !word.trim()}>
-            Lock in word
-          </GameButton>
-        </form>
-      ) : null}
-
-      {isGuesser && guessing ? (
-        <LetterKeyboard
-          guessedLetters={round?.guessed_letters ?? []}
-          disabled={busy}
-          onGuess={(letter) => {
-            void run(() => guessLetter(code, playerId, letter))
-          }}
-        />
-      ) : null}
-
-      {idleWaiting && opponent ? (
-        <p className={styles.waiting}>Waiting for {opponent}…</p>
-      ) : null}
-
-      {roundOver ? (
-        <div className={styles.result}>
-          <p>
-            {phase === 'guesser_won'
-              ? 'The guesser got the word.'
-              : 'The plant wilted — setter wins the round.'}
-          </p>
-          <GameButton
-            type="button"
-            disabled={busy}
-            onClick={() => {
-              void run(() => startNextRound(code, playerId))
+        <div className={styles.waitingShare}>
+          <div className={styles.waitingPlant} aria-hidden>
+            <OrchardPlant wrongGuesses={0} animateMisses={false} />
+          </div>
+          <RoomCodeDisplay
+            code={room.code}
+            onCopy={() => {
+              void navigator.clipboard?.writeText(room.code)
             }}
-          >
-            Next round
-          </GameButton>
+          />
+          <ScoreBoard players={players} showWins={false} />
         </div>
-      ) : null}
+      ) : (
+        <>
+          {room.your_role && opponent ? (
+            <OrientationBar
+              role={room.your_role}
+              opponentName={opponent}
+              waiting={Boolean(idleWaiting)}
+            />
+          ) : null}
+
+          <ScoreBoard players={players} showWins />
+
+          {round ? (
+            <div className={styles.plantWrap}>
+              <OrchardPlant
+                wrongGuesses={round.wrong_guesses}
+                maxWrong={round.max_wrong_guesses}
+              />
+            </div>
+          ) : null}
+
+          {round ? <MaskedWord maskedWord={round.masked_word} /> : null}
+
+          {isSetter && awaitingWord ? (
+            <form className={styles.form} onSubmit={onSubmitWord}>
+              <TextField
+                label="Secret word"
+                name="secret-word"
+                value={word}
+                onChange={(e) => setWordInput(e.target.value.toUpperCase())}
+                maxLength={32}
+                hint="Letters only — your opponent will not see this"
+                autoComplete="off"
+                spellCheck={false}
+                required
+              />
+              <GameButton type="submit" disabled={busy || !word.trim()}>
+                Lock in word
+              </GameButton>
+            </form>
+          ) : null}
+
+          {isGuesser && guessing ? (
+            <LetterKeyboard
+              guessedLetters={round?.guessed_letters ?? []}
+              disabled={busy}
+              onGuess={(letter) => {
+                void run(() => guessLetter(code, playerId, letter))
+              }}
+            />
+          ) : null}
+
+          {idleWaiting && opponent ? (
+            <p className={styles.waiting}>Waiting for {opponent}…</p>
+          ) : null}
+
+          {roundOver ? (
+            <div className={styles.result}>
+              <p>
+                {phase === 'guesser_won'
+                  ? 'The guesser got the word.'
+                  : 'The plant wilted — setter wins the round.'}
+              </p>
+              <GameButton
+                type="button"
+                disabled={busy}
+                onClick={() => {
+                  void run(() => startNextRound(code, playerId))
+                }}
+              >
+                Next round
+              </GameButton>
+            </div>
+          ) : null}
+        </>
+      )}
 
       {error ? <p className={styles.error}>{error}</p> : null}
     </section>

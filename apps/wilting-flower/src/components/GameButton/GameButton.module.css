@@ -15,7 +15,10 @@
   transition:
     transform var(--duration-fast) ease,
     filter var(--duration-fast) ease,
-    background var(--duration-fast) ease;
+    background var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
 }
 
 .button:disabled {
@@ -35,19 +38,20 @@
 .primary {
   background: var(--color-accent);
   color: var(--color-on-accent);
-  border-color: color-mix(in srgb, var(--color-ink) 12%, var(--color-accent));
+  border-color: color-mix(in srgb, var(--color-ink) 10%, var(--color-accent));
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--color-accent) 28%, transparent);
 }
 
 .secondary {
-  background: var(--color-petal);
-  color: var(--color-ink);
-  border-color: color-mix(in srgb, var(--color-petal-deep) 50%, transparent);
+  background: var(--color-surface-strong);
+  color: var(--color-accent);
+  border-color: color-mix(in srgb, var(--color-stem) 42%, transparent);
 }
 
 .ghost {
   background: transparent;
   color: var(--color-accent);
-  border-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
+  border-color: color-mix(in srgb, var(--color-accent) 28%, transparent);
 }
 
 .label {

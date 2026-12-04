@@ -36,6 +36,10 @@ A simple log of choices and why we made them. Add new bullets under the right ca
 
 - **Shared design tokens for space, type, radius, and controls** — components use `--space-*`, `--text-*`, `--radius-*`, `--control-*` so the UI stays consistent when art and screens evolve (`apps/wilting-flower/src/styles/tokens.css`).
 - **Orchard mist palette (leaf + blossom)** — cool field greens with rose petals; avoid generic cream/terracotta AI defaults.
+- **One control kit** — primary = darkest leaf fill; secondary = surface + stem outline; ghost = Leave; petal is bloom accent only (not a second primary).
+- **Segmented Create|Join capsule** — one shared track in the lobby instead of two loose pills.
+- **Interim plant silhouettes** — clean transparent SVGs (no ART SLOT chrome); caption off in product UI until final drawings land.
+- **Waiting is a share moment** — oversized code, Copy as primary with Copied feedback, pulsing empty guest seat, plant present; hide win counts until play.
 - **Lobby is product, not scaffold** — brand + plant + one create/join mode; component gallery only in local `import.meta.env.DEV`.
 - **Orchard flower drops instead of hangman** — each miss drops a bloom; exhausted guesses wilt the whole plant.
 - **Seven still stages (0–6)** — stage art follows `wrong_guesses`; transparent, square-ish frames.

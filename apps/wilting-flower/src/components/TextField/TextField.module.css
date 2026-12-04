@@ -17,17 +17,28 @@
   min-height: var(--control-height);
   padding: var(--control-pad-y-sm) var(--control-pad-x-sm);
   border-radius: var(--radius-lg);
-  border: var(--control-border-width) solid color-mix(in srgb, var(--color-stem) 45%, transparent);
-  background: color-mix(in srgb, var(--color-surface) 90%, #fff);
+  border: var(--control-border-width) solid color-mix(in srgb, var(--color-stem) 38%, transparent);
+  background: color-mix(in srgb, var(--color-surface-strong) 92%, var(--color-bg));
   color: var(--color-ink);
   font-family: var(--font-body);
   font-size: var(--text-base);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 45%, transparent);
+  transition:
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
+}
+
+.input::placeholder {
+  color: color-mix(in srgb, var(--color-ink) 40%, transparent);
 }
 
 .input:focus {
-  outline: var(--focus-ring-width) solid var(--color-petal);
+  outline: var(--focus-ring-width) solid color-mix(in srgb, var(--color-petal) 70%, transparent);
   outline-offset: var(--focus-ring-offset);
   border-color: var(--color-petal-deep);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #fff 45%, transparent),
+    0 0 0 3px color-mix(in srgb, var(--color-petal) 22%, transparent);
 }
 
 .hint {

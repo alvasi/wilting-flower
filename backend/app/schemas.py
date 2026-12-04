@@ -1,21 +1,8 @@
 """JSON that crosses the network. frontend/src/types/room.ts mirrors the
 response classes below. If you add a field here, add it there too.
-
-FastAPI reads the request classes (PlayerNameRequest, SetWordRequest,
-GuessRequest) before the route function runs, and checks the return value
-against RoomState or SessionResponse on the way out.
-
-These are not the stored room. models.Room can hold secret_word.
-RoomState cannot. game.to_room_state is the function that copies a Room
-into a RoomState for one player.
-
-Add validation on the way in:
-- player_name: strip whitespace and reject a blank name
-- word: strip, uppercase, letters only
-- letter: strip, uppercase, exactly one letter
 """
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from app.models import Role, RoomStatus, RoundPhase, Seat
 
@@ -23,13 +10,37 @@ from app.models import Role, RoomStatus, RoundPhase, Seat
 class PlayerNameRequest(BaseModel):
     player_name: str = Field(min_length=1, max_length=32)
 
+    @field_validator("player_name")
+    @classmethod
+    def normalize_name(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("player name cannot be blank")
+        return cleaned
+
 
 class SetWordRequest(BaseModel):
     word: str = Field(min_length=1, max_length=32)
 
+    @field_validator("word")
+    @classmethod
+    def normalize_word(cls, value: str) -> str:
+        cleaned = value.strip().upper()
+        if not cleaned.isalpha():
+            raise ValueError("word must contain letters only")
+        return cleaned
+
 
 class GuessRequest(BaseModel):
     letter: str = Field(min_length=1, max_length=8)
+
+    @field_validator("letter")
+    @classmethod
+    def normalize_letter(cls, value: str) -> str:
+        cleaned = value.strip().upper()
+        if len(cleaned) != 1 or not cleaned.isalpha():
+            raise ValueError("guess must be exactly one letter")
+        return cleaned
 
 
 class PlayerState(BaseModel):

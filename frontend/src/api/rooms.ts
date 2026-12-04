@@ -1,37 +1,101 @@
 /**
  * The only file that talks to the server. Screens call these functions.
- * They return the shapes in src/types/room.ts, which mirror backend schemas.py.
- *
- * In dev the page is http://127.0.0.1:5173. fetch("/rooms") stays on that
- * origin. vite.config.ts forwards /rooms and /health to FastAPI on port 8000.
- * FastAPI then runs routers/rooms.py.
- *
- * After create or join, keep player_id in App and send it on later requests
- * as the X-Player-Id header. deps.py on the server reads that header.
- *
- * Add:
- * - createRoom(playerName)
- *     POST /rooms
- *     body: { player_name }
- *     returns SessionResponse. Keep player_id. room.code is the session code.
- * - joinRoom(code, playerName)
- *     POST /rooms/{code}/join
- *     body: { player_name }
- *     returns SessionResponse
- * - getRoom(code, playerId)
- *     GET /rooms/{code}
- *     header: X-Player-Id
- *     returns RoomState. Poll this so both players see the same board.
- * - setWord(code, playerId, word)
- *     POST /rooms/{code}/word
- *     body: { word }
- *     Only the setter, and only while the round is waiting for a word.
- * - guessLetter(code, playerId, letter)
- *     POST /rooms/{code}/guesses
- *     body: { letter }
- *     Only the guesser, one letter at a time.
- * - startNextRound(code, playerId)
- *     POST /rooms/{code}/rounds
- *     After the round has a winner. The previous guesser sets the next word.
  */
-export {}
+
+import type { RoomState, SessionResponse } from '../types/room.ts'
+
+async function readError(res: Response): Promise<string> {
+  try {
+    const data: unknown = await res.json()
+    if (
+      data &&
+      typeof data === 'object' &&
+      'detail' in data &&
+      typeof (data as { detail: unknown }).detail === 'string'
+    ) {
+      return (data as { detail: string }).detail
+    }
+  } catch {
+    /* ignore parse errors */
+  }
+  return res.statusText || `Request failed (${res.status})`
+}
+
+async function parseJson<T>(res: Response): Promise<T> {
+  if (!res.ok) {
+    throw new Error(await readError(res))
+  }
+  return (await res.json()) as T
+}
+
+function playerHeaders(playerId: string): HeadersInit {
+  return {
+    'Content-Type': 'application/json',
+    'X-Player-Id': playerId,
+  }
+}
+
+export async function createRoom(playerName: string): Promise<SessionResponse> {
+  const res = await fetch('/rooms', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ player_name: playerName }),
+  })
+  return parseJson<SessionResponse>(res)
+}
+
+export async function joinRoom(
+  code: string,
+  playerName: string,
+): Promise<SessionResponse> {
+  const res = await fetch(`/rooms/${encodeURIComponent(code)}/join`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ player_name: playerName }),
+  })
+  return parseJson<SessionResponse>(res)
+}
+
+export async function getRoom(code: string, playerId: string): Promise<RoomState> {
+  const res = await fetch(`/rooms/${encodeURIComponent(code)}`, {
+    headers: { 'X-Player-Id': playerId },
+  })
+  return parseJson<RoomState>(res)
+}
+
+export async function setWord(
+  code: string,
+  playerId: string,
+  word: string,
+): Promise<RoomState> {
+  const res = await fetch(`/rooms/${encodeURIComponent(code)}/word`, {
+    method: 'POST',
+    headers: playerHeaders(playerId),
+    body: JSON.stringify({ word }),
+  })
+  return parseJson<RoomState>(res)
+}
+
+export async function guessLetter(
+  code: string,
+  playerId: string,
+  letter: string,
+): Promise<RoomState> {
+  const res = await fetch(`/rooms/${encodeURIComponent(code)}/guesses`, {
+    method: 'POST',
+    headers: playerHeaders(playerId),
+    body: JSON.stringify({ letter }),
+  })
+  return parseJson<RoomState>(res)
+}
+
+export async function startNextRound(
+  code: string,
+  playerId: string,
+): Promise<RoomState> {
+  const res = await fetch(`/rooms/${encodeURIComponent(code)}/rounds`, {
+    method: 'POST',
+    headers: playerHeaders(playerId),
+  })
+  return parseJson<RoomState>(res)
+}

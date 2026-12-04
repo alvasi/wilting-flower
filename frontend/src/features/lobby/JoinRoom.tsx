@@ -1,13 +1,66 @@
-/**
- * Guest's form. Collects display name + room code, then calls joinRoom()
- * in src/api/rooms.ts. Pass the SessionResponse up to App.
- *
- * Prefer TextField + GameButton from src/components.
- */
-export function JoinRoom() {
+import { useState, type FormEvent } from 'react'
+import { joinRoom } from '../../api/rooms.ts'
+import { GameButton, TextField } from '../../components/index.ts'
+import type { SessionResponse } from '../../types/room.ts'
+import styles from './Lobby.module.css'
+
+export type JoinRoomProps = {
+  onSession: (session: SessionResponse) => void
+}
+
+export function JoinRoom({ onSession }: JoinRoomProps) {
+  const [name, setName] = useState('')
+  const [code, setCode] = useState('')
+  const [error, setError] = useState<string | null>(null)
+  const [busy, setBusy] = useState(false)
+
+  async function onSubmit(event: FormEvent) {
+    event.preventDefault()
+    setError(null)
+    setBusy(true)
+    try {
+      const session = await joinRoom(code.trim().toUpperCase(), name.trim())
+      onSession(session)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not join room')
+    } finally {
+      setBusy(false)
+    }
+  }
+
   return (
-    <section>
+    <section className={styles.panel}>
       <h2>Join a room</h2>
+      <p className={styles.lead}>Enter the four-character code from your friend.</p>
+      <form className={styles.form} onSubmit={onSubmit}>
+        <TextField
+          label="Display name"
+          name="join-name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          maxLength={32}
+          required
+          autoComplete="nickname"
+        />
+        <TextField
+          label="Room code"
+          name="join-code"
+          value={code}
+          onChange={(e) => setCode(e.target.value.toUpperCase().slice(0, 4))}
+          maxLength={4}
+          required
+          autoCapitalize="characters"
+          spellCheck={false}
+          hint="Four characters"
+        />
+        {error ? <p className={styles.error}>{error}</p> : null}
+        <GameButton
+          type="submit"
+          disabled={busy || !name.trim() || code.trim().length !== 4}
+        >
+          {busy ? 'Joining…' : 'Enter room'}
+        </GameButton>
+      </form>
     </section>
   )
 }

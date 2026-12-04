@@ -32,9 +32,12 @@ export function ComponentGallery() {
       </header>
 
       <div className={styles.block}>
-        <h3>OrchardPlant</h3>
+        <h3>OrchardPlant + sprite stand-ins</h3>
         <p className={styles.note}>
-          Each miss drops a flower. At 6 misses the whole plant wilts.
+          Each miss plays <code>flower-drop.png</code> (or <code>flower-wilt.png</code> on
+          the last miss), then swaps the stage still. Replace sheets under{' '}
+          <code>src/assets/flower/</code> — keep <code>sprites.ts</code> /{' '}
+          <code>sprites.json</code> in sync.
         </p>
         <OrchardPlant wrongGuesses={wrong} />
         <div className={styles.row}>

@@ -1,0 +1,18 @@
+{
+  "drop": {
+    "file": "flower-drop.png",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frameCount": 8,
+    "fps": 12,
+    "layout": "horizontal"
+  },
+  "wilt": {
+    "file": "flower-wilt.png",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frameCount": 8,
+    "fps": 12,
+    "layout": "horizontal"
+  }
+}

@@ -1,6 +1,9 @@
 export { OrchardPlant } from './OrchardPlant/OrchardPlant.tsx'
 export type { OrchardPlantProps } from './OrchardPlant/OrchardPlant.tsx'
 
+export { SpriteSheetPlayer } from './SpriteSheetPlayer/SpriteSheetPlayer.tsx'
+export type { SpriteSheetPlayerProps } from './SpriteSheetPlayer/SpriteSheetPlayer.tsx'
+
 export { LetterKeyboard } from './LetterKeyboard/LetterKeyboard.tsx'
 export type { LetterKeyboardProps } from './LetterKeyboard/LetterKeyboard.tsx'
 export { LetterKey } from './LetterKeyboard/LetterKey.tsx'

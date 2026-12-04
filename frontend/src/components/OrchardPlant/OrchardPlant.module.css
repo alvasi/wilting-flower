@@ -6,13 +6,26 @@
   gap: 0.5rem;
 }
 
-.art {
+.stage {
+  position: relative;
   width: min(100%, 14rem);
+}
+
+.art {
+  width: 100%;
   height: auto;
   display: block;
   border-radius: 0.5rem;
   border: 1px dashed var(--color-accent);
   background: var(--color-bg);
+}
+
+.fx {
+  position: absolute;
+  left: 50%;
+  top: 12%;
+  transform: translateX(-50%) scale(1.15);
+  /* Stand-in overlay; final art can re-tune position per stage */
 }
 
 .caption {

@@ -1,6 +1,6 @@
 /**
  * JSON the browser is allowed to see. Keep this file in step with
- * backend/app/schemas.py. api/rooms.ts parses responses into these types,
+ * services/api/app/schemas.py. api/rooms.ts parses responses into these types,
  * and the screen components read them.
  *
  * There is no secret_word here. The board shows masked_word, such as "_A__E".
@@ -38,6 +38,8 @@ export interface RoundState {
 
 export interface RoomState {
   code: string
+  /** Which mini-game this room belongs to (shared API for future games). */
+  game_id: string
   status: RoomStatus
   host: PlayerState
   guest: PlayerState | null

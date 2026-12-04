@@ -1,24 +1,25 @@
 /*
-  Shared design tokens. Editorial orchard — leaf, blossom, ink rules.
+  Shared design tokens. Calligraphy chic — paper field, ink rules, leaf art panel.
   Name tokens by job (--color-petal), not by a one-off paint.
 */
 
 :root {
-  /* Color — cool orchard field, not cream/terracotta */
-  --color-bg: #e7efe8;
-  --color-bg-deep: #d3e0d6;
-  --color-ink: #15261c;
-  --color-accent: #1a4f37;
-  --color-miss: #b33a4a;
-  --color-stem: #2f6b4a;
-  --color-petal: #e8919a;
-  --color-petal-deep: #d46b78;
-  --color-on-accent: #f4faf5;
-  --color-surface: color-mix(in srgb, #ffffff 88%, var(--color-bg));
-  --color-surface-strong: color-mix(in srgb, #ffffff 94%, var(--color-bg));
-  --color-wash: color-mix(in srgb, var(--color-petal) 14%, transparent);
-  --color-border: color-mix(in srgb, var(--color-ink) 18%, transparent);
-  --color-muted: color-mix(in srgb, var(--color-ink) 55%, transparent);
+  /* Color — warm paper page; leaf wash only on art panels */
+  --color-bg: #f6f4ef;
+  --color-bg-deep: #e4e7e1;
+  --color-paper-deep: #ebe6dc;
+  --color-ink: #1a1814;
+  --color-accent: #1a1814;
+  --color-miss: #9c3b3b;
+  --color-stem: #4a5a48;
+  --color-petal: #c97b84;
+  --color-petal-deep: #b5656f;
+  --color-on-accent: #f6f4ef;
+  --color-surface: #ffffff;
+  --color-surface-strong: #ffffff;
+  --color-wash: color-mix(in srgb, var(--color-petal) 12%, transparent);
+  --color-border: color-mix(in srgb, var(--color-ink) 22%, transparent);
+  --color-muted: #5c574e;
 
   /* Space */
   --space-2xs: 0.25rem;
@@ -29,17 +30,18 @@
   --space-xl: 2rem;
   --space-2xl: 3rem;
 
-  /* Radius — editorial: sharp bars; soft only for bloom tiles */
-  --radius-sm: 0.35rem;
-  --radius-md: 0.45rem;
-  --radius-lg: 0.55rem;
-  --radius-xl: 0.75rem;
+  /* Radius — ink bars; soft only for bloom dots */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.35rem;
+  --radius-lg: 0.45rem;
+  --radius-xl: 0.55rem;
   --radius-control: 0;
   --radius-pill: 999px;
 
   /* Type */
   --font-body: "Manrope", "Segoe UI", sans-serif;
   --font-display: "Fraunces", "Palatino Linotype", serif;
+  --font-calligraphy: "Noto Serif SC", "Songti SC", "SimSun", serif;
   --text-xs: 0.75rem;
   --text-sm: 0.85rem;
   --text-md: 0.95rem;
@@ -51,12 +53,13 @@
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
-  --letter-room-code: 0.2em;
+  --letter-room-code: 0.22em;
   --letter-mask: 0.08em;
-  --letter-eyebrow: 0.08em;
+  --letter-eyebrow: 0.1em;
+  --letter-calligraphy: 0.28em;
 
   /* Controls */
-  --control-height: 3rem;
+  --control-height: 2.9rem;
   --control-height-sm: 2.35rem;
   --control-pad-x: var(--space-lg);
   --control-pad-y: 0.7rem;
@@ -66,11 +69,12 @@
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
 
-  /* Layout — web-first editorial board */
+  /* Layout — web-first paper board */
   --layout-max-width: 60rem;
   --layout-narrow: 26rem;
   --plant-max-width: 14rem;
   --mask-slot-min-width: 1.75rem;
+  --vstrip-width: 3.6rem;
   --line-height-body: 1.55;
 
   /* Motion */
@@ -83,20 +87,21 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-bg: #121c16;
-    --color-bg-deep: #0c140f;
-    --color-ink: #e7f2ea;
-    --color-accent: #8fbf9a;
-    --color-miss: #e08b8b;
-    --color-stem: #6fa882;
-    --color-petal: #e3a8ae;
-    --color-petal-deep: #d48a94;
-    --color-on-accent: #102016;
-    --color-surface: color-mix(in srgb, #1a2820 88%, #000);
-    --color-surface-strong: color-mix(in srgb, #223229 90%, #000);
-    --color-wash: color-mix(in srgb, var(--color-petal) 12%, transparent);
-    --color-border: color-mix(in srgb, var(--color-ink) 22%, transparent);
-    --color-muted: color-mix(in srgb, var(--color-ink) 58%, transparent);
+    --color-bg: #1c1a17;
+    --color-bg-deep: #252822;
+    --color-paper-deep: #2a2722;
+    --color-ink: #f0ebe3;
+    --color-accent: #f0ebe3;
+    --color-miss: #d47a7a;
+    --color-stem: #8a9a86;
+    --color-petal: #d49aa2;
+    --color-petal-deep: #c4848d;
+    --color-on-accent: #1c1a17;
+    --color-surface: #26231f;
+    --color-surface-strong: #2e2a25;
+    --color-wash: color-mix(in srgb, var(--color-petal) 10%, transparent);
+    --color-border: color-mix(in srgb, var(--color-ink) 24%, transparent);
+    --color-muted: #a39e94;
     color-scheme: dark;
   }
 }

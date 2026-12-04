@@ -22,7 +22,7 @@ export function JoinRoom({ onSession }: JoinRoomProps) {
       const session = await joinRoom(code.trim().toUpperCase(), name.trim())
       onSession(session)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not enter with that code')
+      setError(err instanceof Error ? err.message : 'Could not join with that code')
     } finally {
       setBusy(false)
     }
@@ -30,8 +30,8 @@ export function JoinRoom({ onSession }: JoinRoomProps) {
 
   return (
     <section className={styles.panel} aria-labelledby="join-title">
-      <h2 id="join-title">Enter with a code</h2>
-      <p className={styles.lead}>Your name plus their four-character petal code.</p>
+      <h2 id="join-title">Join with a code</h2>
+      <p className={styles.lead}>Your name plus their four-character room code.</p>
       <form className={styles.form} onSubmit={onSubmit}>
         <TextField
           label="Your name"
@@ -44,7 +44,7 @@ export function JoinRoom({ onSession }: JoinRoomProps) {
           placeholder="Leo"
         />
         <TextField
-          label="Petal code"
+          label="Room code"
           name="join-code"
           value={code}
           onChange={(e) => setCode(e.target.value.toUpperCase().slice(0, 4))}
@@ -60,7 +60,7 @@ export function JoinRoom({ onSession }: JoinRoomProps) {
           type="submit"
           disabled={busy || !name.trim() || code.trim().length !== 4}
         >
-          {busy ? 'Entering…' : 'Enter the orchard'}
+          {busy ? 'Joining…' : 'Join room'}
         </GameButton>
       </form>
     </section>

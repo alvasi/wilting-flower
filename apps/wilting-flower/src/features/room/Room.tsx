@@ -75,10 +75,10 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
   if (!room) {
     return (
       <section className={styles.root}>
-        <p>Loading orchard…</p>
+        <p>Loading room…</p>
         {error ? <p className={styles.error}>{error}</p> : null}
         <GameButton variant="ghost" type="button" onClick={onLeave}>
-          Leave orchard
+          Leave
         </GameButton>
       </section>
     )
@@ -122,22 +122,22 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
         <header className={styles.topBar}>
           <p className={styles.brandMark}>Wilting Flower</p>
           <GameButton variant="ghost" type="button" onClick={onLeave}>
-            Leave orchard
+            Leave
           </GameButton>
         </header>
         <div className={styles.split}>
           <aside className={styles.artCol}>
             <OrchardPlant wrongGuesses={0} animateMisses={false} />
             <p className={styles.artNote}>
-              The plant waits full bloom until your friend arrives.
+              The plant stays in full bloom until they join.
             </p>
           </aside>
           <div className={styles.copyCol}>
-            <p className={styles.eyebrow}>Bloom open · waiting on a friend</p>
+            <p className={styles.eyebrow}>Room open · waiting</p>
             <h2 className={styles.display}>
-              Share this petal code.
+              Share this code
               <br />
-              The round roots when they join.
+              with a friend.
             </h2>
             <RoomCodeDisplay
               code={room.code}
@@ -146,7 +146,7 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
               }}
             />
             <p className={styles.soft}>
-              {room.host.name} tends the orchard · Guest bud still closed
+              Hosted by {room.host.name} · Guest has not joined yet
             </p>
           </div>
         </div>
@@ -161,9 +161,7 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
       <section className={styles.board} data-screen="end">
         <header className={styles.topBar}>
           <p className={styles.brandMark}>Wilting Flower</p>
-          <p className={styles.soft}>
-            Round {round?.number ?? 1} · {wilted ? 'petals spent' : 'orchard saved'}
-          </p>
+          <p className={styles.soft}>Round {round?.number ?? 1} · Round over</p>
         </header>
         <div className={styles.split}>
           <aside className={styles.artCol}>
@@ -175,21 +173,19 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
             <BloomMeter bloomsLeft={bloomsLeft} />
           </aside>
           <div className={styles.copyCol}>
-            <p className={styles.eyebrow}>
-              {wilted ? 'The orchard wilted' : 'The orchard held'}
-            </p>
+            <p className={styles.eyebrow}>Round over</p>
             <h2 className={styles.display}>
               {wilted ? (
                 <>
-                  Every bloom fell.
+                  The flower wilted.
                   <br />
-                  The gardener wins.
+                  The word stayed hidden.
                 </>
               ) : (
                 <>
                   The word was found.
                   <br />
-                  The blooms remain.
+                  The plant still stands.
                 </>
               )}
             </h2>
@@ -202,10 +198,10 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
                   void run(() => startNextRound(code, playerId))
                 }}
               >
-                Replant next round
+                Next round
               </GameButton>
               <GameButton variant="secondary" type="button" onClick={onLeave}>
-                Leave orchard
+                Leave room
               </GameButton>
             </div>
           </div>
@@ -221,8 +217,8 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
         <header className={styles.topBar}>
           <p className={styles.brandMark}>Wilting Flower</p>
           <p className={styles.soft}>
-            Round {round?.number ?? 1} · You plant the word
-            {opponent ? ` · ${opponent} waits among the blooms` : null}
+            Round {round?.number ?? 1} · You set the word
+            {opponent ? ` · ${opponent} is waiting` : null}
           </p>
           <GameButton variant="ghost" type="button" onClick={onLeave}>
             Leave
@@ -230,35 +226,32 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
         </header>
         <div className={styles.split}>
           <div className={styles.copyCol}>
-            <p className={styles.eyebrow}>You are the gardener</p>
+            <p className={styles.eyebrow}>Your turn · setting</p>
             <h2 className={styles.display}>
-              Plant a secret
+              Choose a secret word
               <br />
-              in the orchard.
+              {opponent ? `${opponent} cannot see.` : 'your friend cannot see.'}
             </h2>
             <p className={styles.lede}>
-              {opponent ?? 'Your friend'} never sees the word. When you lock it,
-              six blooms open — and guessing begins.
+              Letters only. When you lock it in, guessing starts with six blooms
+              on the plant.
             </p>
-            <div className={styles.inlinePlant}>
-              <OrchardPlant wrongGuesses={0} animateMisses={false} />
-            </div>
           </div>
           <div className={styles.formCol}>
             <form className={styles.form} onSubmit={onSubmitWord}>
               <TextField
-                label="Secret word · letters only"
+                label="Secret word"
                 name="secret-word"
                 value={word}
                 onChange={(e) => setWordInput(e.target.value.toUpperCase())}
                 maxLength={32}
-                hint="Locked once you confirm · the plant stays full until the first miss"
+                hint={`${word.trim().length || 0} letters · locked once you confirm`}
                 autoComplete="off"
                 spellCheck={false}
                 required
               />
               <GameButton type="submit" disabled={busy || !word.trim()}>
-                Lock into the soil
+                Lock in word
               </GameButton>
             </form>
           </div>
@@ -288,10 +281,10 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
           ) : null}
           {round && wrong > 0 ? (
             <p className={styles.artNote}>
-              {wrong} petal{wrong === 1 ? '' : 's'} already fallen
+              {wrong} bloom{wrong === 1 ? '' : 's'} have fallen
             </p>
           ) : (
-            <p className={styles.artNote}>Full bloom — tend carefully</p>
+            <p className={styles.artNote}>Full bloom</p>
           )}
         </aside>
 
@@ -301,17 +294,17 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
               {isGuesser
                 ? idleWaiting
                   ? `Waiting for ${opponent ?? 'friend'}`
-                  : 'You are guessing · tend the blooms'
+                  : 'Your turn · guessing'
                 : idleWaiting
                   ? `Waiting for ${opponent ?? 'friend'}`
-                  : 'You set the word · watch the orchard'}
+                  : 'You set the word'}
             </p>
             <h2 className={styles.displaySm}>
               {isGuesser && guessing
-                ? 'Pick a letter before another flower drops'
+                ? 'Pick a letter. A miss costs a bloom.'
                 : idleWaiting
                   ? `Waiting for ${opponent}…`
-                  : 'The orchard is live'}
+                  : 'Round in progress'}
             </h2>
           </div>
 

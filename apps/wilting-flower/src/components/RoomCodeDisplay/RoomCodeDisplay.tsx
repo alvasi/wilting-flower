@@ -1,5 +1,5 @@
 /**
- * Oversized shareable petal code with optional copy action.
+ * Oversized shareable room code with optional copy action.
  */
 
 import { useEffect, useState } from 'react'
@@ -34,7 +34,7 @@ export function RoomCodeDisplay({ code, onCopy, className }: RoomCodeDisplayProp
       {onCopy ? (
         <div className={styles.actions}>
           <GameButton variant="primary" type="button" onClick={handleCopy}>
-            {copied ? 'Copied' : 'Copy petal code'}
+            {copied ? 'Copied' : 'Copy code'}
           </GameButton>
         </div>
       ) : null}

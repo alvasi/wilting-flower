@@ -35,75 +35,73 @@ export default function App() {
         />
       ) : (
         <div className={styles.lobby}>
-          <section className={styles.copyPane}>
-            <div className={styles.metaRow}>
-              <p className={styles.eyebrow}>Orchard Series · Bloom 01</p>
-              <div className={styles.petalRail} aria-hidden>
-                <i />
-                <i />
-                <i />
-                <i />
-                <i />
-              </div>
-            </div>
-
-            <div className={styles.copyBody}>
-              <h1 className={styles.brand}>
-                Wilting
-                <br />
-                Flower
-              </h1>
-              <p className={styles.tagline}>
-                Two friends tend one plant. Guess the secret word — each miss
-                drops a bloom. Six petals gone, and the orchard wilts.
-              </p>
-
-              {mode === null ? (
-                <div className={styles.actions} role="group" aria-label="Room actions">
-                  <button
-                    type="button"
-                    className={styles.ink}
-                    onClick={() => setMode('create')}
-                  >
-                    Open the orchard
-                  </button>
-                  <button
-                    type="button"
-                    className={styles.inkGhost}
-                    onClick={() => setMode('join')}
-                  >
-                    Enter with a code
-                  </button>
-                </div>
-              ) : (
-                <div className={styles.panelWrap}>
-                  <button
-                    type="button"
-                    className={styles.back}
-                    onClick={() => setMode(null)}
-                  >
-                    ← Back
-                  </button>
-                  {mode === 'create' ? (
-                    <CreateRoom onSession={onSession} />
-                  ) : (
-                    <JoinRoom onSession={onSession} />
-                  )}
-                </div>
-              )}
-            </div>
-
-            <p className={styles.footnote}>
-              No accounts · six blooms · roles swap each round
-            </p>
-          </section>
-
-          <aside className={styles.artPane} aria-hidden={mode !== null}>
-            <div className={styles.plant}>
-              <OrchardPlant wrongGuesses={0} animateMisses={false} />
-            </div>
-            <BloomMeter bloomsLeft={6} />
+          <aside className={styles.vstrip} aria-label="花兒也謝了">
+            <p className={styles.zhTitle}>花兒也謝了</p>
           </aside>
+
+          <div className={styles.lobbyMain}>
+            <section className={styles.copyPane}>
+              <p className={styles.eyebrow}>Orchard game · Two players</p>
+
+              <div className={styles.copyBody}>
+                <div className={styles.brandRow}>
+                  <p className={styles.zhTitleMobile}>花兒也謝了</p>
+                  <h1 className={styles.brand}>
+                    Wilting
+                    <br />
+                    Flower
+                  </h1>
+                </div>
+                <p className={styles.tagline}>
+                  Guess your friend’s secret word. Each wrong letter drops a bloom
+                  from the plant. Lose all six, and it wilts.
+                </p>
+
+                {mode === null ? (
+                  <div className={styles.actions} role="group" aria-label="Room actions">
+                    <button
+                      type="button"
+                      className={styles.ink}
+                      onClick={() => setMode('create')}
+                    >
+                      Host a room
+                    </button>
+                    <button
+                      type="button"
+                      className={styles.inkGhost}
+                      onClick={() => setMode('join')}
+                    >
+                      Join with a code
+                    </button>
+                  </div>
+                ) : (
+                  <div className={styles.panelWrap}>
+                    <button
+                      type="button"
+                      className={styles.back}
+                      onClick={() => setMode(null)}
+                    >
+                      ← Back
+                    </button>
+                    {mode === 'create' ? (
+                      <CreateRoom onSession={onSession} />
+                    ) : (
+                      <JoinRoom onSession={onSession} />
+                    )}
+                  </div>
+                )}
+              </div>
+
+              <p className={styles.footnote}>No accounts · roles swap each round</p>
+            </section>
+
+            <aside className={styles.artPane} aria-hidden={mode !== null}>
+              <div className={styles.plant}>
+                <OrchardPlant wrongGuesses={0} animateMisses={false} />
+              </div>
+              <BloomMeter bloomsLeft={6} />
+            </aside>
+          </div>
         </div>
       )}
       {!session && import.meta.env.DEV ? <ComponentGallery /> : null}

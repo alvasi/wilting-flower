@@ -1,0 +1,35 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 0.65rem;
+  border: 2px solid var(--color-stem);
+  background: color-mix(in srgb, var(--color-bg) 88%, #fff);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+.input:focus {
+  outline: 2px solid var(--color-petal);
+  outline-offset: 2px;
+}
+
+.hint {
+  font-size: 0.8rem;
+  color: color-mix(in srgb, var(--color-ink) 55%, transparent);
+}

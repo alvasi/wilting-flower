@@ -1,0 +1,22 @@
+.root {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--color-stem) 40%, transparent);
+  background: color-mix(in srgb, var(--color-petal) 28%, var(--color-bg));
+}
+
+.role {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.status {
+  font-size: 0.9rem;
+  color: color-mix(in srgb, var(--color-ink) 70%, transparent);
+}

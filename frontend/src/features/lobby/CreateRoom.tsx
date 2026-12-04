@@ -3,9 +3,9 @@
  * in src/api/rooms.ts. It does not store the room or decide turns.
  *
  * Add:
- * - a name field and a submit button
+ * - a name field and a submit button (use TextField + GameButton)
  * - call createRoom(name)
- * - show room.code so the other player can type it into JoinRoom
+ * - show room.code with RoomCodeDisplay so the other player can join
  * - pass player_id and room.code up to App so App can render Room
  */
 export function CreateRoom() {

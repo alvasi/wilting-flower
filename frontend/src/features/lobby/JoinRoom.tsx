@@ -1,12 +1,8 @@
 /**
- * Guest's form. Same split as CreateRoom: this file collects the name and
- * the session code, then calls joinRoom() in src/api/rooms.ts.
- * App receives the SessionResponse and switches to Room.
+ * Guest's form. Collects display name + room code, then calls joinRoom()
+ * in src/api/rooms.ts. Pass the SessionResponse up to App.
  *
- * Add:
- * - a name field, a code field, and a submit button
- * - call joinRoom(code, name)
- * - pass player_id and room.code up to App
+ * Prefer TextField + GameButton from src/components.
  */
 export function JoinRoom() {
   return (

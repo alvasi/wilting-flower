@@ -8,12 +8,17 @@
  * setWord, guessLetter, and startNextRound are the other calls in that api file.
  * The server decides whether the move is legal.
  *
+ * Custom UI building blocks:
+ * - OrchardPlant for wrong_guesses (flower drop → full wilt)
+ * - LetterKeyboard for guesses
+ * - OrientationBar, MaskedWord, ScoreBoard, GameButton, TextField
+ *
  * Add:
  * - props for the session code and this player's id
  * - poll getRoom(code, playerId)
  * - if your_role is setter and the phase is awaiting_word, a word field calls setWord
- * - if your_role is guesser and the phase is guessing, a letter field calls guessLetter
- * - show masked_word, guessed letters, and wrong guesses
+ * - if your_role is guesser and the phase is guessing, LetterKeyboard calls guessLetter
+ * - show MaskedWord, guessed letters, and OrchardPlant
  * - when the phase is guesser_won or setter_won, a button calls startNextRound
  */
 export function Room() {

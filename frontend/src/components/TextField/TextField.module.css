@@ -1,35 +1,35 @@
 .root {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: var(--space-xs);
   width: 100%;
 }
 
 .label {
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
   color: var(--color-accent);
 }
 
 .input {
   width: 100%;
   box-sizing: border-box;
-  min-height: 2.75rem;
-  padding: 0.55rem 0.85rem;
-  border-radius: 0.65rem;
-  border: 2px solid var(--color-stem);
+  min-height: var(--control-height);
+  padding: var(--control-pad-y-sm) var(--control-pad-x-sm);
+  border-radius: var(--radius-lg);
+  border: var(--control-border-width) solid var(--color-stem);
   background: color-mix(in srgb, var(--color-bg) 88%, #fff);
   color: var(--color-ink);
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: var(--text-base);
 }
 
 .input:focus {
-  outline: 2px solid var(--color-petal);
-  outline-offset: 2px;
+  outline: var(--focus-ring-width) solid var(--color-petal);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .hint {
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: color-mix(in srgb, var(--color-ink) 55%, transparent);
 }

@@ -1,11 +1,11 @@
 .root {
   display: flex;
   flex-direction: column;
-  gap: var(--space-lg);
+  gap: var(--space-xl);
 }
 
 .header h2 {
-  margin: 0 0 0.35rem;
+  margin: 0 0 var(--space-xs);
 }
 
 .header p {
@@ -20,27 +20,27 @@
 .block {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
-  padding-top: var(--space-md);
+  gap: var(--space-md);
+  padding-top: var(--space-lg);
   border-top: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
 }
 
 .block h3 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 600;
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-semibold);
   color: var(--color-ink);
 }
 
 .note {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: var(--text-md);
   color: color-mix(in srgb, var(--color-ink) 65%, transparent);
 }
 
 .row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: var(--space-sm);
 }

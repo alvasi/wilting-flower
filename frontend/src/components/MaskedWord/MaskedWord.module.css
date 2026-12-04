@@ -2,20 +2,20 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.35rem;
+  gap: var(--space-xs);
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 6vw, 2rem);
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-mask);
 }
 
 .slot {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 1.6rem;
-  padding: 0.2rem 0.15rem;
+  min-width: var(--mask-slot-min-width);
+  padding: var(--space-2xs) 0.15rem;
   border-bottom: 3px solid var(--color-stem);
 }
 

@@ -58,6 +58,46 @@ def set_word(room: Room, player_id: str, word: str) -> None:
         raise ValueError("only the setter can set the word")
     round_.secret_word = word.upper()
     round_.phase = RoundPhase.GUESSING
+    round_.hint_requested = False
+    round_.hint_typing = False
+    round_.hint_text = None
+
+
+def request_hint(room: Room, player_id: str) -> None:
+    round_ = room.current_round
+    if round_ is None or round_.secret_word is None:
+        raise ValueError("no word to hint")
+    if round_.phase != RoundPhase.GUESSING:
+        raise ValueError("hints are only available while guessing")
+    if player_id != round_.guesser_id:
+        raise ValueError("only the guesser can ask for a hint")
+    round_.hint_requested = True
+    round_.hint_text = None
+    round_.hint_typing = False
+
+
+def set_hint_typing(room: Room, player_id: str, typing: bool) -> None:
+    round_ = room.current_round
+    if round_ is None or round_.secret_word is None:
+        raise ValueError("no word to hint")
+    if round_.phase != RoundPhase.GUESSING:
+        raise ValueError("hints are only available while guessing")
+    if player_id != round_.setter_id:
+        raise ValueError("only the setter can signal hint typing")
+    round_.hint_typing = typing
+
+
+def send_hint(room: Room, player_id: str, text: str) -> None:
+    round_ = room.current_round
+    if round_ is None or round_.secret_word is None:
+        raise ValueError("no word to hint")
+    if round_.phase != RoundPhase.GUESSING:
+        raise ValueError("hints are only available while guessing")
+    if player_id != round_.setter_id:
+        raise ValueError("only the setter can send a hint")
+    round_.hint_text = text
+    round_.hint_requested = False
+    round_.hint_typing = False
 
 
 def guess_letter(room: Room, player_id: str, letter: str) -> None:
@@ -129,6 +169,9 @@ def to_room_state(room: Room, player_id: str) -> RoomState:
             guessed_letters=list(round_.guessed_letters),
             wrong_guesses=round_.wrong_guesses,
             max_wrong_guesses=round_.max_wrong_guesses,
+            hint_requested=round_.hint_requested,
+            hint_typing=round_.hint_typing,
+            hint_text=round_.hint_text,
         )
 
     return RoomState(

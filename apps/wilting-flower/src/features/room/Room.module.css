@@ -150,11 +150,120 @@
   gap: var(--space-xl);
 }
 
+.hintBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  width: 100%;
+}
+
+.hintLabel {
+  margin: 0;
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.hintQuote {
+  margin: 0;
+  max-width: 28rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  border-bottom: 1px solid var(--color-ink);
+  padding-bottom: var(--space-sm);
+}
+
+.typingLine {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.dots {
+  display: inline-flex;
+  gap: 0.2rem;
+}
+
+.dots i {
+  width: 0.28rem;
+  height: 0.28rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-muted);
+  opacity: 0.35;
+  animation: pulseDot 1.2s ease-in-out infinite;
+}
+
+.dots i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.dots i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.hintForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: 100%;
+  max-width: 26rem;
+  margin-top: auto;
+}
+
+.hintForm .eyebrow[data-accent='true'] {
+  color: var(--color-petal-deep);
+}
+
+.keyboardDesktop {
+  width: 100%;
+}
+
+.triedRail {
+  display: none;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.triedLetters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.triedLetter {
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.04em;
+  padding: 0 0.2rem 0.15rem;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-muted);
+}
+
+.triedLetter[data-hit='true'] {
+  color: var(--color-ink);
+  border-bottom-color: var(--color-ink);
+}
+
 .error {
   margin: 0;
   padding: 0 1.75rem 1rem;
   color: var(--color-miss);
   font-size: var(--text-sm);
+}
+
+@keyframes pulseDot {
+  50% {
+    opacity: 1;
+  }
 }
 
 @keyframes rise {
@@ -196,5 +305,22 @@
 
   .actions :global(button) {
     width: 100%;
+  }
+
+  .keyboardDesktop {
+    display: none;
+  }
+
+  .triedRail {
+    display: flex;
+  }
+
+  .hintBlock :global(button),
+  .hintForm :global(button) {
+    width: 100%;
+  }
+
+  .hintForm {
+    max-width: none;
   }
 }

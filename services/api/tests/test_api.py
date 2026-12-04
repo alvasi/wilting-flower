@@ -70,3 +70,54 @@ def test_third_player_rejected() -> None:
     full = api.post(f"/rooms/{code}/join", json={"player_name": "Sam"})
     assert full.status_code == 400
     assert "full" in full.json()["detail"]
+
+
+def test_hint_channel_guesser_asks_setter_replies() -> None:
+    api = client()
+    created = api.post("/rooms", json={"player_name": "Maya"}).json()
+    code = created["room"]["code"]
+    host_id = created["player_id"]
+    guest_id = api.post(f"/rooms/{code}/join", json={"player_name": "Leo"}).json()[
+        "player_id"
+    ]
+
+    api.post(
+        f"/rooms/{code}/word",
+        headers={"X-Player-Id": host_id},
+        json={"word": "orchard"},
+    )
+
+    asked = api.post(
+        f"/rooms/{code}/hint-request",
+        headers={"X-Player-Id": guest_id},
+    )
+    assert asked.status_code == 200
+    assert asked.json()["current_round"]["hint_requested"] is True
+    assert asked.json()["current_round"]["hint_text"] is None
+
+    typing = api.post(
+        f"/rooms/{code}/hint-typing",
+        headers={"X-Player-Id": host_id},
+        json={"typing": True},
+    )
+    assert typing.status_code == 200
+    assert typing.json()["current_round"]["hint_typing"] is True
+
+    sent = api.post(
+        f"/rooms/{code}/hint",
+        headers={"X-Player-Id": host_id},
+        json={"text": "It’s a kind of fruit"},
+    )
+    assert sent.status_code == 200
+    body = sent.json()["current_round"]
+    assert body["hint_text"] == "It’s a kind of fruit"
+    assert body["hint_requested"] is False
+    assert body["hint_typing"] is False
+
+    # Wrong role rejected
+    bad = api.post(
+        f"/rooms/{code}/hint",
+        headers={"X-Player-Id": guest_id},
+        json={"text": "nope"},
+    )
+    assert bad.status_code == 400

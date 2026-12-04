@@ -1,7 +1,10 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import {
   getRoom,
   guessLetter,
+  requestHint,
+  sendHint,
+  setHintTyping,
   setWord,
   startNextRound,
 } from '../../api/rooms.ts'
@@ -31,11 +34,21 @@ function inviteUrl(code: string) {
   return url.toString()
 }
 
+function setterName(room: RoomState): string {
+  const id = room.current_round?.setter_id
+  if (!id) return 'Friend'
+  if (room.host.id === id) return room.host.name
+  return room.guest?.name ?? 'Friend'
+}
+
 export function Room({ code, playerId, onLeave }: RoomProps) {
   const [room, setRoom] = useState<RoomState | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [word, setWordInput] = useState('')
+  const [hintDraft, setHintDraft] = useState('')
   const [busy, setBusy] = useState(false)
+  const typingSent = useRef(false)
+  const blurTimer = useRef<number | null>(null)
 
   useEffect(() => {
     let cancelled = false
@@ -62,6 +75,7 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
     return () => {
       cancelled = true
       window.clearInterval(id)
+      if (blurTimer.current) window.clearTimeout(blurTimer.current)
     }
   }, [code, playerId])
 
@@ -115,6 +129,11 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
       ? round.masked_word
       : null
 
+  const hintRequested = Boolean(round?.hint_requested)
+  const hintTyping = Boolean(round?.hint_typing)
+  const hintText = round?.hint_text ?? null
+  const guessed = round?.guessed_letters ?? []
+
   function onSubmitWord(event: FormEvent) {
     event.preventDefault()
     const next = word.trim()
@@ -124,6 +143,36 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
       setWordInput('')
       return state
     })
+  }
+
+  function onSubmitHint(event: FormEvent) {
+    event.preventDefault()
+    const next = hintDraft.trim()
+    if (!next) return
+    void run(async () => {
+      const state = await sendHint(code, playerId, next)
+      setHintDraft('')
+      typingSent.current = false
+      return state
+    })
+  }
+
+  function onHintFocus() {
+    if (blurTimer.current) {
+      window.clearTimeout(blurTimer.current)
+      blurTimer.current = null
+    }
+    if (typingSent.current) return
+    typingSent.current = true
+    void run(() => setHintTyping(code, playerId, true))
+  }
+
+  function onHintBlur() {
+    blurTimer.current = window.setTimeout(() => {
+      if (!typingSent.current) return
+      typingSent.current = false
+      void run(() => setHintTyping(code, playerId, false))
+    }, 400)
   }
 
   async function shareInvite() {
@@ -297,6 +346,9 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
     )
   }
 
+  const setterWatching = isSetter && guessing
+  const guesserPlaying = isGuesser && guessing
+
   return (
     <section className={styles.board} data-screen="play">
       <header className={styles.topBar}>
@@ -327,20 +379,26 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
         <div className={styles.playCol}>
           <div>
             <p className={styles.eyebrow}>
-              {isGuesser
-                ? idleWaiting
-                  ? `Waiting for ${opponent ?? 'friend'}`
-                  : 'Your turn · guessing'
-                : idleWaiting
-                  ? `Waiting for ${opponent ?? 'friend'}`
-                  : 'You set the word'}
+              {guesserPlaying
+                ? 'Your turn · guessing'
+                : setterWatching
+                  ? 'You set the word'
+                  : idleWaiting
+                    ? `Waiting for ${opponent ?? 'friend'}`
+                    : 'Round in progress'}
             </p>
             <h2 className={styles.displaySm}>
-              {isGuesser && guessing ? (
+              {guesserPlaying ? (
                 <>
                   Pick a letter.
                   <br />
                   A miss costs a bloom.
+                </>
+              ) : setterWatching ? (
+                <>
+                  {opponent ?? 'Your friend'} is guessing.
+                  <br />
+                  Send a hint if they ask.
                 </>
               ) : idleWaiting ? (
                 `Waiting for ${opponent}…`
@@ -352,14 +410,112 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
 
           {round ? <MaskedWord maskedWord={round.masked_word} /> : null}
 
-          {isGuesser && guessing ? (
+          {guesserPlaying ? (
+            <div className={styles.hintBlock}>
+              {hintText ? (
+                <>
+                  <p className={styles.hintLabel}>Hint</p>
+                  <p className={styles.hintQuote}>“{hintText}”</p>
+                  <GameButton
+                    variant="secondary"
+                    type="button"
+                    disabled={busy || hintRequested}
+                    onClick={() => {
+                      void run(() => requestHint(code, playerId))
+                    }}
+                  >
+                    Ask again
+                  </GameButton>
+                </>
+              ) : hintTyping ? (
+                <p className={styles.typingLine} aria-live="polite">
+                  {setterName(room)} is writing a hint
+                  <span className={styles.dots} aria-hidden>
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                </p>
+              ) : hintRequested ? (
+                <p className={styles.soft}>Asking for a hint…</p>
+              ) : (
+                <GameButton
+                  variant="secondary"
+                  type="button"
+                  disabled={busy}
+                  onClick={() => {
+                    void run(() => requestHint(code, playerId))
+                  }}
+                >
+                  Hint please
+                </GameButton>
+              )}
+            </div>
+          ) : null}
+
+          {guesserPlaying ? (
             <LetterKeyboard
-              guessedLetters={round?.guessed_letters ?? []}
+              guessedLetters={guessed}
               disabled={busy}
               onGuess={(letter) => {
                 void run(() => guessLetter(code, playerId, letter))
               }}
             />
+          ) : null}
+
+          {setterWatching ? (
+            <>
+              <LetterKeyboard
+                className={styles.keyboardDesktop}
+                guessedLetters={guessed}
+                disabled
+              />
+              {guessed.length > 0 ? (
+                <div className={styles.triedRail}>
+                  <p className={styles.eyebrow}>Tried</p>
+                  <div className={styles.triedLetters}>
+                    {guessed.map((letter) => {
+                      const hit = Boolean(
+                        round?.masked_word?.includes(letter),
+                      )
+                      return (
+                        <span
+                          key={letter}
+                          className={styles.triedLetter}
+                          data-hit={hit ? 'true' : 'false'}
+                        >
+                          {letter}
+                        </span>
+                      )
+                    })}
+                  </div>
+                </div>
+              ) : null}
+              <form className={styles.hintForm} onSubmit={onSubmitHint}>
+                <p
+                  className={styles.eyebrow}
+                  data-accent={hintRequested ? 'true' : 'false'}
+                >
+                  {hintRequested
+                    ? `${opponent ?? 'Guesser'} asked for a hint`
+                    : 'Optional hint'}
+                </p>
+                <TextField
+                  label="Your hint"
+                  name="hint-text"
+                  value={hintDraft}
+                  onChange={(e) => setHintDraft(e.target.value)}
+                  onFocus={onHintFocus}
+                  onBlur={onHintBlur}
+                  maxLength={80}
+                  hint="Keep it short — no letters from the word if you can help it"
+                  autoComplete="off"
+                />
+                <GameButton type="submit" disabled={busy || !hintDraft.trim()}>
+                  Send hint
+                </GameButton>
+              </form>
+            </>
           ) : null}
         </div>
       </div>

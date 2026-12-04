@@ -34,6 +34,9 @@ export interface RoundState {
   guessed_letters: string[]
   wrong_guesses: number
   max_wrong_guesses: number
+  hint_requested: boolean
+  hint_typing: boolean
+  hint_text: string | null
 }
 
 export interface RoomState {

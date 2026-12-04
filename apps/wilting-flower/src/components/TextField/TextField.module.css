@@ -41,6 +41,12 @@
   box-shadow: 0 2px 0 color-mix(in srgb, var(--color-ink) 18%, transparent);
 }
 
+.input:read-only {
+  color: var(--color-muted);
+  letter-spacing: var(--letter-room-code);
+  cursor: default;
+}
+
 .hint {
   font-size: var(--text-sm);
   color: var(--color-muted);

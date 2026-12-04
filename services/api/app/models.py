@@ -61,6 +61,9 @@ class Round(BaseModel):
     wrong_guesses: int = 0
     max_wrong_guesses: int = 6
     phase: RoundPhase = RoundPhase.AWAITING_WORD
+    hint_requested: bool = False
+    hint_typing: bool = False
+    hint_text: str | None = None
 
 
 class Room(BaseModel):

@@ -133,3 +133,37 @@ export async function startNextRound(
     headers: playerHeaders(playerId),
   })
 }
+
+export async function requestHint(
+  code: string,
+  playerId: string,
+): Promise<RoomState> {
+  return request<RoomState>(`/rooms/${encodeURIComponent(code)}/hint-request`, {
+    method: 'POST',
+    headers: playerHeaders(playerId),
+  })
+}
+
+export async function setHintTyping(
+  code: string,
+  playerId: string,
+  typing: boolean,
+): Promise<RoomState> {
+  return request<RoomState>(`/rooms/${encodeURIComponent(code)}/hint-typing`, {
+    method: 'POST',
+    headers: playerHeaders(playerId),
+    body: JSON.stringify({ typing }),
+  })
+}
+
+export async function sendHint(
+  code: string,
+  playerId: string,
+  text: string,
+): Promise<RoomState> {
+  return request<RoomState>(`/rooms/${encodeURIComponent(code)}/hint`, {
+    method: 'POST',
+    headers: playerHeaders(playerId),
+    body: JSON.stringify({ text }),
+  })
+}

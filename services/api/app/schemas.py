@@ -43,6 +43,22 @@ class GuessRequest(BaseModel):
         return cleaned
 
 
+class HintRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=80)
+
+    @field_validator("text")
+    @classmethod
+    def normalize_hint(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("hint cannot be blank")
+        return cleaned
+
+
+class HintTypingRequest(BaseModel):
+    typing: bool
+
+
 class PlayerState(BaseModel):
     id: str
     name: str
@@ -60,6 +76,9 @@ class RoundState(BaseModel):
     guessed_letters: list[str]
     wrong_guesses: int
     max_wrong_guesses: int
+    hint_requested: bool = False
+    hint_typing: bool = False
+    hint_text: str | None = None
 
 
 class RoomState(BaseModel):

@@ -432,23 +432,13 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
                     : 'Round in progress'}
             </p>
             <h2 className={styles.displaySm}>
-              {guesserPlaying ? (
-                <>
-                  Pick a letter.
-                  <br />
-                  A miss costs a bloom.
-                </>
-              ) : setterWatching ? (
-                <>
-                  {opponent ?? 'Your friend'} is guessing.
-                  <br />
-                  Send a hint if they ask.
-                </>
-              ) : idleWaiting ? (
-                `Waiting for ${opponent}…`
-              ) : (
-                'Round in progress'
-              )}
+              {guesserPlaying
+                ? 'Pick a letter — a miss costs a bloom.'
+                : setterWatching
+                  ? `${opponent ?? 'Your friend'} is guessing.`
+                  : idleWaiting
+                    ? `Waiting for ${opponent}…`
+                    : 'Round in progress'}
             </h2>
           </div>
 
@@ -526,7 +516,7 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
                 <LetterKeyboard
                   className={styles.keyboardDesktop}
                   guessedLetters={guessed}
-                  disabled
+                  readOnly
                 />
                 {guessed.length > 0 ? (
                   <div className={styles.triedRail}>
@@ -554,32 +544,41 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
           </div>
 
           {setterWatching ? (
-            <form className={styles.hintForm} onSubmit={onSubmitHint}>
-              <p
-                className={styles.eyebrow}
-                data-accent={hintRequested ? 'true' : 'false'}
-              >
-                {hintRequested
-                  ? `${opponent ?? 'Guesser'} asked for a hint`
-                  : 'Optional hint'}
-              </p>
-              <div className={styles.hintCompose}>
-                <TextField
-                  label="Your hint"
-                  name="hint-text"
-                  value={hintDraft}
-                  onChange={(e) => setHintDraft(e.target.value)}
-                  onFocus={onHintFocus}
-                  onBlur={onHintBlur}
-                  maxLength={80}
-                  hint="Keep it short — no letters from the word if you can help it"
-                  autoComplete="off"
-                />
-                <GameButton type="submit" disabled={busy || !hintDraft.trim()}>
-                  Send hint
-                </GameButton>
+            hintRequested ? (
+              <form className={styles.hintForm} onSubmit={onSubmitHint}>
+                <p className={styles.eyebrow} data-accent="true">
+                  {`${opponent ?? 'Guesser'} asked for a hint`}
+                </p>
+                <div className={styles.hintCompose}>
+                  <TextField
+                    label="Your hint"
+                    name="hint-text"
+                    value={hintDraft}
+                    onChange={(e) => setHintDraft(e.target.value)}
+                    onFocus={onHintFocus}
+                    onBlur={onHintBlur}
+                    maxLength={80}
+                    hint="Keep it short — no letters from the word if you can help it"
+                    autoComplete="off"
+                  />
+                  <GameButton
+                    type="submit"
+                    disabled={busy || !hintDraft.trim()}
+                  >
+                    Send hint
+                  </GameButton>
+                </div>
+              </form>
+            ) : hintText ? (
+              <div className={styles.hintForm}>
+                <p className={styles.eyebrow}>Hint sent</p>
+                <p className={styles.hintQuote}>“{hintText}”</p>
               </div>
-            </form>
+            ) : (
+              <p className={styles.hintIdle}>
+                Hint field opens when they ask.
+              </p>
+            )
           ) : null}
         </div>
       </div>

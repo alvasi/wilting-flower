@@ -7,6 +7,8 @@
     "dev:api": "cd services/api && uv run fastapi dev --host 127.0.0.1 --port 8000",
     "build:web": "npm --prefix apps/wilting-flower run build",
     "test:api": "cd services/api && uv run pytest -q",
+    "test:web": "npm --prefix apps/wilting-flower test",
+    "test": "npm run test:api && npm run test:web",
     "lint:web": "npm --prefix apps/wilting-flower run build"
   }
 }

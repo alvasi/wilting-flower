@@ -15,6 +15,8 @@ A simple log of choices and why we made them. Add new bullets under the right ca
 - **Python FastAPI backend + React/TypeScript frontend** — clear API boundary; typed models on both sides.
 - **Rooms tagged with `game_id`** — shared lobby/API without assuming one game forever.
 - **UI on GitHub Pages, API on Render** — static portfolio URL (`alvasi.github.io/wilting-flower`) cannot run FastAPI; split is the usual pattern.
+- **Production API URL in `.env.production`** — public Render origin must be baked into the Pages build; empty `VITE_API_BASE` made create-room hit GitHub (405) and look like “Request failed.”
+- **CI guards the bundle** — Pages deploy greps for the Render host; API/web unit tests cover create/join errors.
 - **In-memory rooms on the server** — fine for a prototype; no database until persistence matters.
 - **Browser polls room state** — simple sync for two clients without WebSockets yet.
 - **One API module on the client (`apps/wilting-flower/src/api/rooms.ts`)** — screens never talk HTTP directly; `VITE_API_BASE` for production.

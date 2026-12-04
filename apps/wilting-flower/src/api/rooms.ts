@@ -1,39 +1,71 @@
 /**
  * The only file that talks to the server. Screens call these functions.
  * Locally VITE_API_BASE is empty and Vite proxies /rooms to the API.
- * On GitHub Pages, set VITE_API_BASE to the hosted API origin.
+ * Production builds load VITE_API_BASE from .env.production (Render URL).
  */
 
 import type { RoomState, SessionResponse } from '../types/room.ts'
 
-const API_BASE = (import.meta.env.VITE_API_BASE as string | undefined)?.replace(/\/$/, '') ?? ''
-
-function apiUrl(path: string): string {
-  return `${API_BASE}${path}`
+export function resolveApiBase(raw: string | undefined): string {
+  return (raw ?? '').trim().replace(/\/$/, '')
 }
 
-async function readError(res: Response): Promise<string> {
-  try {
-    const data: unknown = await res.json()
-    if (
-      data &&
-      typeof data === 'object' &&
-      'detail' in data &&
-      typeof (data as { detail: unknown }).detail === 'string'
-    ) {
-      return (data as { detail: string }).detail
+export function apiUrl(path: string, base = resolveApiBase(import.meta.env.VITE_API_BASE)): string {
+  if (!path.startsWith('/')) {
+    throw new Error(`api path must start with / (got ${path})`)
+  }
+  return `${base}${path}`
+}
+
+export function formatApiError(status: number, bodyText: string): string {
+  const trimmed = bodyText.trim()
+  if (trimmed) {
+    try {
+      const data: unknown = JSON.parse(trimmed)
+      if (
+        data &&
+        typeof data === 'object' &&
+        'detail' in data &&
+        typeof (data as { detail: unknown }).detail === 'string'
+      ) {
+        return (data as { detail: string }).detail
+      }
+    } catch {
+      /* not JSON — fall through */
     }
-  } catch {
-    /* ignore parse errors */
   }
-  return res.statusText || `Request failed (${res.status})`
+
+  if (status === 404 || status === 405) {
+    return 'Could not reach the game API from this site. The production build may be missing VITE_API_BASE.'
+  }
+  if (status >= 500) {
+    return 'The game server had a problem. Try again in a moment.'
+  }
+  return trimmed.slice(0, 160) || `Request failed (${status})`
 }
 
-async function parseJson<T>(res: Response): Promise<T> {
-  if (!res.ok) {
-    throw new Error(await readError(res))
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  let res: Response
+  try {
+    res = await fetch(apiUrl(path), init)
+  } catch {
+    throw new Error(
+      'Could not reach the game server. Check your connection (Render free tier may be waking up).',
+    )
   }
-  return (await res.json()) as T
+
+  const text = await res.text()
+  if (!res.ok) {
+    throw new Error(formatApiError(res.status, text))
+  }
+  if (!text) {
+    throw new Error('Empty response from the game server')
+  }
+  try {
+    return JSON.parse(text) as T
+  } catch {
+    throw new Error('Game server returned invalid JSON')
+  }
 }
 
 function playerHeaders(playerId: string): HeadersInit {
@@ -44,31 +76,28 @@ function playerHeaders(playerId: string): HeadersInit {
 }
 
 export async function createRoom(playerName: string): Promise<SessionResponse> {
-  const res = await fetch(apiUrl('/rooms'), {
+  return request<SessionResponse>('/rooms', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ player_name: playerName }),
   })
-  return parseJson<SessionResponse>(res)
 }
 
 export async function joinRoom(
   code: string,
   playerName: string,
 ): Promise<SessionResponse> {
-  const res = await fetch(apiUrl(`/rooms/${encodeURIComponent(code)}/join`), {
+  return request<SessionResponse>(`/rooms/${encodeURIComponent(code)}/join`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ player_name: playerName }),
   })
-  return parseJson<SessionResponse>(res)
 }
 
 export async function getRoom(code: string, playerId: string): Promise<RoomState> {
-  const res = await fetch(apiUrl(`/rooms/${encodeURIComponent(code)}`), {
+  return request<RoomState>(`/rooms/${encodeURIComponent(code)}`, {
     headers: { 'X-Player-Id': playerId },
   })
-  return parseJson<RoomState>(res)
 }
 
 export async function setWord(
@@ -76,12 +105,11 @@ export async function setWord(
   playerId: string,
   word: string,
 ): Promise<RoomState> {
-  const res = await fetch(apiUrl(`/rooms/${encodeURIComponent(code)}/word`), {
+  return request<RoomState>(`/rooms/${encodeURIComponent(code)}/word`, {
     method: 'POST',
     headers: playerHeaders(playerId),
     body: JSON.stringify({ word }),
   })
-  return parseJson<RoomState>(res)
 }
 
 export async function guessLetter(
@@ -89,21 +117,19 @@ export async function guessLetter(
   playerId: string,
   letter: string,
 ): Promise<RoomState> {
-  const res = await fetch(apiUrl(`/rooms/${encodeURIComponent(code)}/guesses`), {
+  return request<RoomState>(`/rooms/${encodeURIComponent(code)}/guesses`, {
     method: 'POST',
     headers: playerHeaders(playerId),
     body: JSON.stringify({ letter }),
   })
-  return parseJson<RoomState>(res)
 }
 
 export async function startNextRound(
   code: string,
   playerId: string,
 ): Promise<RoomState> {
-  const res = await fetch(apiUrl(`/rooms/${encodeURIComponent(code)}/rounds`), {
+  return request<RoomState>(`/rooms/${encodeURIComponent(code)}/rounds`, {
     method: 'POST',
     headers: playerHeaders(playerId),
   })
-  return parseJson<RoomState>(res)
 }

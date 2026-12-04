@@ -121,3 +121,32 @@ def test_hint_channel_guesser_asks_setter_replies() -> None:
         json={"text": "nope"},
     )
     assert bad.status_code == 400
+
+
+def test_set_word_allows_spaces_rejects_punctuation() -> None:
+    api = client()
+    created = api.post("/rooms", json={"player_name": "Maya"}).json()
+    code = created["room"]["code"]
+    host_id = created["player_id"]
+    api.post(f"/rooms/{code}/join", json={"player_name": "Leo"})
+
+    phrase = api.post(
+        f"/rooms/{code}/word",
+        headers={"X-Player-Id": host_id},
+        json={"word": "  ice   cream "},
+    )
+    assert phrase.status_code == 200
+    assert phrase.json()["current_round"]["masked_word"] == "___ _____"
+
+    # Fresh room for rejection cases
+    created2 = api.post("/rooms", json={"player_name": "Maya"}).json()
+    code2 = created2["room"]["code"]
+    host2 = created2["player_id"]
+    api.post(f"/rooms/{code2}/join", json={"player_name": "Leo"})
+
+    punct = api.post(
+        f"/rooms/{code2}/word",
+        headers={"X-Player-Id": host2},
+        json={"word": "ice-cream"},
+    )
+    assert punct.status_code == 422

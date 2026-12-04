@@ -295,7 +295,8 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
   }
 
   if (isSetter && awaitingWord) {
-    const letterCount = word.trim().length
+    const letterCount = (word.match(/[A-Za-z]/g) ?? []).length
+    const charCount = word.length
     return (
       <section className={styles.board} data-screen="setter">
         <header className={styles.topBar}>
@@ -314,8 +315,8 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
               {opponent ? `${opponent} cannot see.` : 'your friend cannot see.'}
             </h2>
             <p className={styles.lede}>
-              Letters only. When you lock it in, guessing starts with six blooms
-              on the plant.
+              Letters and spaces are fine — up to 32 characters. When you lock
+              it in, guessing starts with six blooms on the plant.
             </p>
           </div>
           <div className={styles.formCol}>
@@ -324,18 +325,24 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
                 label="Secret word"
                 name="secret-word"
                 value={word}
-                onChange={(e) => setWordInput(e.target.value.toUpperCase())}
+                onChange={(e) => {
+                  const next = e.target.value
+                    .toUpperCase()
+                    .replace(/[^A-Z\s]/g, '')
+                    .slice(0, 32)
+                  setWordInput(next)
+                }}
                 maxLength={32}
                 hint={
                   letterCount
-                    ? `${letterCount} letter${letterCount === 1 ? '' : 's'}`
-                    : 'Letters only'
+                    ? `${letterCount} letter${letterCount === 1 ? '' : 's'} · ${charCount}/32`
+                    : 'Letters and spaces · up to 32'
                 }
                 autoComplete="off"
                 spellCheck={false}
                 required
               />
-              <GameButton type="submit" disabled={busy || !word.trim()}>
+              <GameButton type="submit" disabled={busy || letterCount < 1}>
                 Lock in word
               </GameButton>
             </form>

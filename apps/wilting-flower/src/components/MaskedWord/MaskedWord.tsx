@@ -21,12 +21,27 @@ export function MaskedWord({ maskedWord, className }: MaskedWordProps) {
   const chars = maskedWord.split('')
 
   return (
-    <p className={[styles.root, className].filter(Boolean).join(' ')} aria-label={`Word: ${maskedWord}`}>
-      {chars.map((ch, i) => (
-        <span key={`${ch}-${i}`} className={styles.slot} data-blank={ch === '_' ? 'true' : 'false'}>
-          {ch === '_' ? '·' : ch}
-        </span>
-      ))}
+    <p
+      className={[styles.root, className].filter(Boolean).join(' ')}
+      aria-label={`Word: ${maskedWord}`}
+    >
+      {chars.map((ch, i) =>
+        ch === ' ' ? (
+          <span
+            key={`space-${i}`}
+            className={styles.space}
+            aria-hidden="true"
+          />
+        ) : (
+          <span
+            key={`${ch}-${i}`}
+            className={styles.slot}
+            data-blank={ch === '_' ? 'true' : 'false'}
+          >
+            {ch === '_' ? '·' : ch}
+          </span>
+        ),
+      )}
     </p>
   )
 }

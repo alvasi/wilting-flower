@@ -20,14 +20,19 @@ class PlayerNameRequest(BaseModel):
 
 
 class SetWordRequest(BaseModel):
+    # Includes spaces for short phrases ("ICE CREAM"). Letters + spaces only.
     word: str = Field(min_length=1, max_length=32)
 
     @field_validator("word")
     @classmethod
     def normalize_word(cls, value: str) -> str:
-        cleaned = value.strip().upper()
-        if not cleaned.isalpha():
-            raise ValueError("word must contain letters only")
+        cleaned = " ".join(value.upper().split())
+        if not cleaned or not any(ch.isalpha() for ch in cleaned):
+            raise ValueError("word must include at least one letter")
+        if any(not (ch.isalpha() or ch == " ") for ch in cleaned):
+            raise ValueError("word may only contain letters and spaces")
+        if len(cleaned) > 32:
+            raise ValueError("word must be at most 32 characters")
         return cleaned
 
 
@@ -71,7 +76,7 @@ class RoundState(BaseModel):
     setter_id: str
     guesser_id: str
     # Secret with unknown letters replaced by underscores, e.g. "_A__E".
-    # Null until a word is set.
+    # Spaces in phrases stay as spaces. Null until a word is set.
     masked_word: str | None = None
     guessed_letters: list[str]
     wrong_guesses: int

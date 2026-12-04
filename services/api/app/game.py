@@ -121,7 +121,8 @@ def guess_letter(room: Room, player_id: str, letter: str) -> None:
             _player_by_id(room, round_.setter_id).wins += 1
         return
 
-    if all(ch in round_.guessed_letters for ch in round_.secret_word):
+    letters = [ch for ch in round_.secret_word if ch.isalpha()]
+    if letters and all(ch in round_.guessed_letters for ch in letters):
         round_.phase = RoundPhase.GUESSER_WON
         _player_by_id(room, round_.guesser_id).wins += 1
 
@@ -201,4 +202,7 @@ def _player_state(player: Player) -> PlayerState:
 def _mask(secret: str | None, guessed: list[str]) -> str | None:
     if secret is None:
         return None
-    return "".join(ch if ch in guessed else "_" for ch in secret)
+    # Spaces stay visible so phrases read as separate words; only letters hide.
+    return "".join(
+        ch if ch == " " or ch in guessed else "_" for ch in secret
+    )

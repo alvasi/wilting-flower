@@ -573,11 +573,17 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
               <div className={styles.hintForm}>
                 <p className={styles.eyebrow}>Hint sent</p>
                 <p className={styles.hintQuote}>“{hintText}”</p>
+                <p className={styles.hintIdle}>
+                  Composer stays closed until they ask again.
+                </p>
               </div>
             ) : (
-              <p className={styles.hintIdle}>
-                Hint field opens when they ask.
-              </p>
+              <div className={styles.hintIdleBox} aria-live="polite">
+                <p className={styles.eyebrow}>Hint</p>
+                <p className={styles.hintIdle}>
+                  Waiting for a request — you can’t send a hint until they ask.
+                </p>
+              </div>
             )
           ) : null}
         </div>

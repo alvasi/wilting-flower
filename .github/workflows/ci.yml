@@ -1,9 +1,10 @@
 name: CI
 
+# Gate only on PRs (required checks: CI/api, CI/web).
+# Merges to main do not re-run this — Deploy GitHub Pages builds/deploys the snapshot.
 on:
-  push:
-    branches: [main]
   pull_request:
+  workflow_dispatch:
 
 jobs:
   api:

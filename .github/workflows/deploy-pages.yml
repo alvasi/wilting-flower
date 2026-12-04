@@ -36,8 +36,9 @@ jobs:
           VITE_BASE_PATH: /wilting-flower/
           VITE_API_BASE: ${{ secrets.VITE_API_BASE != '' && secrets.VITE_API_BASE || 'https://wilting-flower-api.onrender.com' }}
         run: |
+          # Tests already gated on the PR (ci.yml). Here we only produce the
+          # production Pages artifact and deploy it.
           npm ci
-          npm test
           npm run build
           # Guard: production bundle must call Render, not Pages /rooms.
           grep -q 'wilting-flower-api.onrender.com' dist/assets/*.js

@@ -6,6 +6,8 @@ from app import game
 from app.deps import PlayerIdDep, RoomDep, RoomStoreDep
 from app.schemas import (
     GuessRequest,
+    HintRequest,
+    HintTypingRequest,
     PlayerNameRequest,
     RoomState,
     SessionResponse,
@@ -89,6 +91,50 @@ def start_next_round(
 ) -> RoomState:
     try:
         game.start_next_round(room)
+    except ValueError as exc:
+        raise _bad_request(exc) from exc
+    store.save(room)
+    return game.to_room_state(room, player_id)
+
+
+@router.post("/{code}/hint-request")
+def request_hint(
+    room: RoomDep,
+    player_id: PlayerIdDep,
+    store: RoomStoreDep,
+) -> RoomState:
+    try:
+        game.request_hint(room, player_id)
+    except ValueError as exc:
+        raise _bad_request(exc) from exc
+    store.save(room)
+    return game.to_room_state(room, player_id)
+
+
+@router.post("/{code}/hint-typing")
+def set_hint_typing(
+    body: HintTypingRequest,
+    room: RoomDep,
+    player_id: PlayerIdDep,
+    store: RoomStoreDep,
+) -> RoomState:
+    try:
+        game.set_hint_typing(room, player_id, body.typing)
+    except ValueError as exc:
+        raise _bad_request(exc) from exc
+    store.save(room)
+    return game.to_room_state(room, player_id)
+
+
+@router.post("/{code}/hint")
+def send_hint(
+    body: HintRequest,
+    room: RoomDep,
+    player_id: PlayerIdDep,
+    store: RoomStoreDep,
+) -> RoomState:
+    try:
+        game.send_hint(room, player_id, body.text)
     except ValueError as exc:
         raise _bad_request(exc) from exc
     store.save(room)

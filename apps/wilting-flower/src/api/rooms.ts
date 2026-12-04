@@ -17,18 +17,32 @@ export function apiUrl(path: string, base = resolveApiBase(import.meta.env.VITE_
   return `${base}${path}`
 }
 
+function detailMessage(detail: unknown): string | null {
+  if (typeof detail === 'string' && detail.trim()) {
+    return detail.trim()
+  }
+  if (Array.isArray(detail)) {
+    const parts = detail
+      .map((item) => {
+        if (!item || typeof item !== 'object') return null
+        const msg = (item as { msg?: unknown }).msg
+        if (typeof msg !== 'string' || !msg.trim()) return null
+        return msg.replace(/^Value error,\s*/i, '').trim()
+      })
+      .filter((part): part is string => Boolean(part))
+    if (parts.length) return parts.join(' · ')
+  }
+  return null
+}
+
 export function formatApiError(status: number, bodyText: string): string {
   const trimmed = bodyText.trim()
   if (trimmed) {
     try {
       const data: unknown = JSON.parse(trimmed)
-      if (
-        data &&
-        typeof data === 'object' &&
-        'detail' in data &&
-        typeof (data as { detail: unknown }).detail === 'string'
-      ) {
-        return (data as { detail: string }).detail
+      if (data && typeof data === 'object' && 'detail' in data) {
+        const fromDetail = detailMessage((data as { detail: unknown }).detail)
+        if (fromDetail) return fromDetail
       }
     } catch {
       /* not JSON — fall through */
@@ -131,5 +145,39 @@ export async function startNextRound(
   return request<RoomState>(`/rooms/${encodeURIComponent(code)}/rounds`, {
     method: 'POST',
     headers: playerHeaders(playerId),
+  })
+}
+
+export async function requestHint(
+  code: string,
+  playerId: string,
+): Promise<RoomState> {
+  return request<RoomState>(`/rooms/${encodeURIComponent(code)}/hint-request`, {
+    method: 'POST',
+    headers: playerHeaders(playerId),
+  })
+}
+
+export async function setHintTyping(
+  code: string,
+  playerId: string,
+  typing: boolean,
+): Promise<RoomState> {
+  return request<RoomState>(`/rooms/${encodeURIComponent(code)}/hint-typing`, {
+    method: 'POST',
+    headers: playerHeaders(playerId),
+    body: JSON.stringify({ typing }),
+  })
+}
+
+export async function sendHint(
+  code: string,
+  playerId: string,
+  text: string,
+): Promise<RoomState> {
+  return request<RoomState>(`/rooms/${encodeURIComponent(code)}/hint`, {
+    method: 'POST',
+    headers: playerHeaders(playerId),
+    body: JSON.stringify({ text }),
   })
 }

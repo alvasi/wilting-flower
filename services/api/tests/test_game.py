@@ -88,3 +88,25 @@ def test_secret_word_not_in_state() -> None:
     assert "secret_word" not in dumped
     assert state.current_round is not None
     assert state.current_round.masked_word == "______"
+
+
+def test_phrase_with_spaces_masks_and_wins() -> None:
+    _, room, host_id, guest_id = _two_player_room()
+    set_word(room, host_id, "ice cream")
+    state = to_room_state(room, guest_id)
+    assert state.current_round is not None
+    assert state.current_round.masked_word == "___ _____"
+
+    guess_letter(room, guest_id, "i")
+    guess_letter(room, guest_id, "c")
+    guess_letter(room, guest_id, "e")
+    guess_letter(room, guest_id, "r")
+    guess_letter(room, guest_id, "a")
+    guess_letter(room, guest_id, "m")
+
+    round_ = room.current_round
+    assert round_ is not None
+    assert round_.phase == RoundPhase.GUESSER_WON
+    state = to_room_state(room, guest_id)
+    assert state.current_round is not None
+    assert state.current_round.masked_word == "ICE CREAM"

@@ -29,6 +29,23 @@ describe('formatApiError', () => {
     expect(formatApiError(400, '{"detail":"room is full"}')).toBe('room is full')
   })
 
+  it('flattens Pydantic 422 detail lists', () => {
+    expect(
+      formatApiError(
+        422,
+        JSON.stringify({
+          detail: [
+            {
+              type: 'value_error',
+              loc: ['body', 'word'],
+              msg: 'Value error, word may only contain letters and spaces',
+            },
+          ],
+        }),
+      ),
+    ).toBe('word may only contain letters and spaces')
+  })
+
   it('explains Pages hitting itself when API base is missing', () => {
     expect(formatApiError(405, '<html>405 Not Allowed</html>')).toMatch(/VITE_API_BASE/)
     expect(formatApiError(404, 'Not Found')).toMatch(/VITE_API_BASE/)

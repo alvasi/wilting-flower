@@ -1,0 +1,31 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--color-petal-deep);
+  background: var(--color-petal);
+}
+
+.dot[data-on='false'] {
+  background: transparent;
+  border-color: var(--color-border);
+  opacity: 0.55;
+}
+
+.label {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  white-space: nowrap;
+}

@@ -47,6 +47,6 @@ A simple log of choices and why we made them. Add new bullets under the right ca
 - **Wireframe before full screens** — clickable flow to align on structure, then scaffold React.
 - **Component gallery in the app** — review custom controls and plant animation without a live room.
 - **Design evolution screenshots** — eras live in `docs/design-evolution.md` with PNGs under `docs/design/evolution/` so visual changes stay reviewable.
-- **Editorial flower direction approved (era 04)** — web-first split layouts, bloom meter, flower-led copy; implement to match those frames unless the evolution doc is updated first.
+- **Editorial flower direction approved (era 04)** — web-first split layouts, bloom meter, flower-led copy; live product UI follows `docs/design-evolution.md` era 04.
 - **Decision log in this file** — keep rationale here; keep asset how-tos next to the assets.
 - **EU-style git commits** — `type(scope): subject` with imperative, lowercase subject (see EU System git guidelines).

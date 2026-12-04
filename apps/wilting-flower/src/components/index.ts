@@ -1,3 +1,6 @@
+export { BloomMeter } from './BloomMeter/BloomMeter.tsx'
+export type { BloomMeterProps } from './BloomMeter/BloomMeter.tsx'
+
 export { OrchardPlant } from './OrchardPlant/OrchardPlant.tsx'
 export type { OrchardPlantProps } from './OrchardPlant/OrchardPlant.tsx'
 

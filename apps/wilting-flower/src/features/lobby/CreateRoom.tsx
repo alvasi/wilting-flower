@@ -21,7 +21,7 @@ export function CreateRoom({ onSession }: CreateRoomProps) {
       const session = await createRoom(name.trim())
       onSession(session)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not create room')
+      setError(err instanceof Error ? err.message : 'Could not open the orchard')
     } finally {
       setBusy(false)
     }
@@ -29,8 +29,8 @@ export function CreateRoom({ onSession }: CreateRoomProps) {
 
   return (
     <section className={styles.panel} aria-labelledby="create-title">
-      <h2 id="create-title">Host a game</h2>
-      <p className={styles.lead}>Pick a name. You’ll get a code to share.</p>
+      <h2 id="create-title">Open the orchard</h2>
+      <p className={styles.lead}>Pick a name. You’ll get a petal code to share.</p>
       <form className={styles.form} onSubmit={onSubmit}>
         <TextField
           label="Your name"
@@ -44,7 +44,7 @@ export function CreateRoom({ onSession }: CreateRoomProps) {
         />
         {error ? <p className={styles.error}>{error}</p> : null}
         <GameButton type="submit" disabled={busy || !name.trim()}>
-          {busy ? 'Creating…' : 'Create room'}
+          {busy ? 'Opening…' : 'Open the orchard'}
         </GameButton>
       </form>
     </section>

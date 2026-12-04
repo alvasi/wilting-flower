@@ -39,7 +39,7 @@ export function ComponentGallery() {
           <code>src/assets/flower/</code> — keep <code>sprites.ts</code> /{' '}
           <code>sprites.json</code> in sync.
         </p>
-        <OrchardPlant wrongGuesses={wrong} />
+        <OrchardPlant wrongGuesses={wrong} showCaption />
         <div className={styles.row}>
           <GameButton
             variant="secondary"

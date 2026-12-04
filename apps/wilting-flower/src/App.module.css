@@ -6,8 +6,10 @@
 .shellRoom {
   max-width: var(--layout-max-width);
   margin: 0 auto;
-  padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+  padding: var(--space-lg);
   min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
 }
 
 .lobby {
@@ -65,7 +67,7 @@
   flex-direction: column;
   justify-content: space-between;
   gap: var(--space-xl);
-  padding: clamp(1.5rem, 4vw, 2.5rem);
+  padding: clamp(1.75rem, 4vw, 2.5rem) clamp(1.75rem, 4vw, 2.5rem);
   border-right: 1px solid var(--color-ink);
   animation: rise var(--duration-med) var(--ease-out) both;
 }
@@ -168,8 +170,14 @@
   background: var(--color-bg-deep);
 }
 
+.mobileArt {
+  display: none;
+}
+
 .plant {
   animation: sway 5.5s var(--ease-out) infinite alternate;
+  max-width: 13.5rem;
+  width: 100%;
 }
 
 .plant :global(figure) {
@@ -223,21 +231,41 @@
 
   .copyPane {
     border-right: none;
-    order: 1;
+    flex: 1;
+    padding: 1.35rem 1.35rem 1.75rem;
   }
 
   .artPane {
-    order: 0;
-    min-height: 14rem;
-    border-bottom: 1px solid var(--color-ink);
+    display: none;
+  }
+
+  .mobileArt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-sm) 0;
+  }
+
+  .mobileArt .plant {
+    max-width: 10rem;
+  }
+
+  .tagline {
+    font-size: var(--text-md);
   }
 
   .actions {
     flex-direction: column;
+    margin-top: auto;
   }
 
   .ink,
   .inkGhost {
     width: 100%;
+  }
+
+  .footnote {
+    display: none;
   }
 }

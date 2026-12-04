@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" fill="none" role="img" aria-label="Orchard plant wilted">
-  <ellipse cx="100" cy="208" rx="48" ry="8" fill="#2f6b4a" opacity="0.18"/>
-  <ellipse cx="100" cy="200" rx="26" ry="6" fill="#d3e0d6" stroke="#5a6b5e" stroke-opacity="0.3"/>
-  <path d="M100 198 C106 152 118 114 128 80" stroke="#5a6b5e" stroke-width="4" stroke-linecap="round" fill="none"/>
-  <path d="M118 142 C94 134 78 114 72 94" stroke="#5a6b5e" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-  <path d="M122 152 C142 142 154 120 156 98" stroke="#5a6b5e" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-  <ellipse cx="68" cy="110" rx="14" ry="5" fill="#6d7f70" opacity="0.45" transform="rotate(-40 68 110)"/>
-  <ellipse cx="150" cy="114" rx="14" ry="5" fill="#6d7f70" opacity="0.45" transform="rotate(42 150 114)"/>
-  <path d="M114 74 C128 96 146 92 154 72" stroke="#b33a4a" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.75"/>
-  <path d="M120 92 C132 110 144 106 150 94" stroke="#b33a4a" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.65"/>
-  <circle cx="128" cy="80" r="4" fill="#c47b84" opacity="0.4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" fill="none" role="img" aria-label="Plant wilted">
+  <ellipse cx="90" cy="206" rx="52" ry="9" fill="#2a3328" opacity="0.18"/>
+  <ellipse cx="90" cy="198" rx="28" ry="7" fill="#ebe6dc" stroke="#5c574e" stroke-opacity="0.3"/>
+  <path d="M90 196 C96 150 108 112 118 78" stroke="#5c574e" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M108 140 C84 132 68 112 62 92" stroke="#5c574e" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <path d="M112 150 C132 140 144 118 146 96" stroke="#5c574e" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <ellipse cx="58" cy="108" rx="14" ry="5" fill="#6a655c" opacity="0.45" transform="rotate(-40 58 108)"/>
+  <ellipse cx="140" cy="112" rx="14" ry="5" fill="#6a655c" opacity="0.45" transform="rotate(42 140 112)"/>
+  <path d="M104 72 C118 94 136 90 144 70" stroke="#9c3b3b" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.75"/>
+  <path d="M110 90 C122 108 134 104 140 92" stroke="#9c3b3b" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.65"/>
+  <circle cx="118" cy="78" r="4" fill="#c97b84" opacity="0.4"/>
 </svg>

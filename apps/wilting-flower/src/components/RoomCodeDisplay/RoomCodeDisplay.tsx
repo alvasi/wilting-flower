@@ -1,5 +1,5 @@
 /**
- * Oversized shareable room code with optional copy action.
+ * Oversized shareable room code with copy / share actions.
  */
 
 import { useEffect, useState } from 'react'
@@ -9,10 +9,16 @@ import styles from './RoomCodeDisplay.module.css'
 export type RoomCodeDisplayProps = {
   code: string
   onCopy?: () => void
+  onShare?: () => void
   className?: string
 }
 
-export function RoomCodeDisplay({ code, onCopy, className }: RoomCodeDisplayProps) {
+export function RoomCodeDisplay({
+  code,
+  onCopy,
+  onShare,
+  className,
+}: RoomCodeDisplayProps) {
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
@@ -26,18 +32,33 @@ export function RoomCodeDisplay({ code, onCopy, className }: RoomCodeDisplayProp
     setCopied(true)
   }
 
+  if (!onCopy && !onShare) {
+    return (
+      <div className={[styles.root, className].filter(Boolean).join(' ')}>
+        <p className={styles.code} aria-live="polite">
+          {code}
+        </p>
+      </div>
+    )
+  }
+
   return (
     <div className={[styles.root, className].filter(Boolean).join(' ')}>
       <p className={styles.code} aria-live="polite">
         {code}
       </p>
-      {onCopy ? (
-        <div className={styles.actions}>
+      <div className={styles.actions}>
+        {onCopy ? (
           <GameButton variant="primary" type="button" onClick={handleCopy}>
             {copied ? 'Copied' : 'Copy code'}
           </GameButton>
-        </div>
-      ) : null}
+        ) : null}
+        {onShare ? (
+          <GameButton variant="secondary" type="button" onClick={onShare}>
+            Share link
+          </GameButton>
+        ) : null}
+      </div>
     </div>
   )
 }

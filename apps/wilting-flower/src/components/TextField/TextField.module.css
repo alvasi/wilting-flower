@@ -24,9 +24,9 @@
   background: transparent;
   color: var(--color-ink);
   font-family: var(--font-display);
-  font-size: var(--text-xl);
+  font-size: clamp(1.85rem, 4vw, 2.25rem);
   font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.18em;
 }
 
 .input::placeholder {
@@ -37,8 +37,8 @@
 
 .input:focus {
   outline: none;
-  border-bottom-color: var(--color-petal-deep);
-  box-shadow: 0 2px 0 color-mix(in srgb, var(--color-petal) 45%, transparent);
+  border-bottom-color: var(--color-ink);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--color-ink) 18%, transparent);
 }
 
 .hint {

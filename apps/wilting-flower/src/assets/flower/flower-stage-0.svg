@@ -1,25 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" fill="none" role="img" aria-label="Orchard plant with six blooms">
-  <ellipse cx="100" cy="208" rx="48" ry="8" fill="#2f6b4a" opacity="0.22"/>
-  <ellipse cx="100" cy="200" rx="26" ry="6" fill="#d3e0d6" stroke="#2f6b4a" stroke-opacity="0.25"/>
-  <path d="M100 198 C98 150 102 110 100 72" stroke="#2f6b4a" stroke-width="4" stroke-linecap="round"/>
-  <path d="M100 130 C66 118 54 92 60 70" stroke="#2f6b4a" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-  <path d="M100 140 C136 126 150 98 144 74" stroke="#2f6b4a" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-  <ellipse cx="62" cy="98" rx="15" ry="7" fill="#2f6b4a" opacity="0.45" transform="rotate(-32 62 98)"/>
-  <ellipse cx="140" cy="106" rx="15" ry="7" fill="#2f6b4a" opacity="0.45" transform="rotate(34 140 106)"/>
-  <g fill="#e8919a">
-    <circle cx="100" cy="48" r="16" opacity="0.55"/>
-    <circle cx="124" cy="58" r="13" opacity="0.5"/>
-    <circle cx="134" cy="80" r="12" opacity="0.48"/>
-    <circle cx="114" cy="96" r="11" opacity="0.46"/>
-    <circle cx="86" cy="96" r="11" opacity="0.46"/>
-    <circle cx="66" cy="74" r="13" opacity="0.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" fill="none" role="img" aria-label="Plant with six blooms">
+  <ellipse cx="90" cy="206" rx="52" ry="9" fill="#2a3328" opacity="0.22"/>
+  <ellipse cx="90" cy="198" rx="28" ry="7" fill="#ebe6dc" stroke="#2a3328" stroke-opacity="0.25"/>
+  <path d="M90 196 C88 148 92 108 90 70" stroke="#2a3328" stroke-width="4" stroke-linecap="round"/>
+  <path d="M90 128 C56 116 44 90 50 68" stroke="#2a3328" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <path d="M90 138 C126 124 140 96 134 72" stroke="#2a3328" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <ellipse cx="52" cy="96" rx="16" ry="7" fill="#2a3328" opacity="0.45" transform="rotate(-32 52 96)"/>
+  <ellipse cx="130" cy="104" rx="16" ry="7" fill="#2a3328" opacity="0.45" transform="rotate(34 130 104)"/>
+  <g fill="#c97b84">
+    <circle cx="90" cy="46" r="17" opacity="0.55"/>
+    <circle cx="114" cy="56" r="14" opacity="0.5"/>
+    <circle cx="124" cy="78" r="13" opacity="0.48"/>
+    <circle cx="104" cy="94" r="12" opacity="0.46"/>
+    <circle cx="76" cy="94" r="12" opacity="0.46"/>
+    <circle cx="56" cy="72" r="14" opacity="0.5"/>
   </g>
-  <g fill="#f4f8f4" stroke="#2f6b4a" stroke-width="1.2">
-    <circle cx="100" cy="48" r="5.5"/>
-    <circle cx="124" cy="58" r="4.5"/>
-    <circle cx="134" cy="80" r="4"/>
-    <circle cx="114" cy="96" r="3.5"/>
-    <circle cx="86" cy="96" r="3.5"/>
-    <circle cx="66" cy="74" r="4.5"/>
+  <g fill="#f6f4ef" stroke="#2a3328" stroke-width="1.2">
+    <circle cx="90" cy="46" r="6"/>
+    <circle cx="114" cy="56" r="5"/>
+    <circle cx="124" cy="78" r="4.5"/>
+    <circle cx="104" cy="94" r="4"/>
+    <circle cx="76" cy="94" r="4"/>
+    <circle cx="56" cy="72" r="5"/>
   </g>
 </svg>

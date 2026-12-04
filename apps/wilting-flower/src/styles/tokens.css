@@ -49,7 +49,7 @@
   --text-lg: 1.15rem;
   --text-xl: clamp(1.5rem, 4vw, 2rem);
   --text-2xl: clamp(2.1rem, 5vw, 2.75rem);
-  --text-brand: clamp(2.8rem, 7vw, 3.6rem);
+  --text-brand: clamp(2.75rem, 6.5vw, 3.5rem);
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
@@ -85,23 +85,4 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: #1c1a17;
-    --color-bg-deep: #252822;
-    --color-paper-deep: #2a2722;
-    --color-ink: #f0ebe3;
-    --color-accent: #f0ebe3;
-    --color-miss: #d47a7a;
-    --color-stem: #8a9a86;
-    --color-petal: #d49aa2;
-    --color-petal-deep: #c4848d;
-    --color-on-accent: #1c1a17;
-    --color-surface: #26231f;
-    --color-surface-strong: #2e2a25;
-    --color-wash: color-mix(in srgb, var(--color-petal) 10%, transparent);
-    --color-border: color-mix(in srgb, var(--color-ink) 24%, transparent);
-    --color-muted: #a39e94;
-    color-scheme: dark;
-  }
-}
+/* Paper-field calligraphy stays light — no dark-scheme flip. */

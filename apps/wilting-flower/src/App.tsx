@@ -25,6 +25,15 @@ export default function App() {
     setSession({ playerId: next.player_id, code: next.room.code })
   }
 
+  const plantBlock = (
+    <>
+      <div className={styles.plant}>
+        <OrchardPlant wrongGuesses={0} animateMisses={false} />
+      </div>
+      <BloomMeter bloomsLeft={6} />
+    </>
+  )
+
   return (
     <div className={session ? styles.shellRoom : styles.shellLobby}>
       {session ? (
@@ -52,6 +61,9 @@ export default function App() {
                     Flower
                   </h1>
                 </div>
+
+                <div className={styles.mobileArt}>{plantBlock}</div>
+
                 <p className={styles.tagline}>
                   Guess your friend’s secret word. Each wrong letter drops a bloom
                   from the plant. Lose all six, and it wilts.
@@ -95,12 +107,7 @@ export default function App() {
               <p className={styles.footnote}>No accounts · roles swap each round</p>
             </section>
 
-            <aside className={styles.artPane} aria-hidden={mode !== null}>
-              <div className={styles.plant}>
-                <OrchardPlant wrongGuesses={0} animateMisses={false} />
-              </div>
-              <BloomMeter bloomsLeft={6} />
-            </aside>
+            <aside className={styles.artPane}>{plantBlock}</aside>
           </div>
         </div>
       )}

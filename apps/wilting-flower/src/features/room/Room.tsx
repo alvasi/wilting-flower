@@ -25,6 +25,12 @@ export type RoomProps = {
   onLeave: () => void
 }
 
+function inviteUrl(code: string) {
+  const url = new URL(window.location.href)
+  url.searchParams.set('code', code)
+  return url.toString()
+}
+
 export function Room({ code, playerId, onLeave }: RoomProps) {
   const [room, setRoom] = useState<RoomState | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -104,6 +110,10 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
   const scoreLine = `${room.host.name} ${room.host.wins} · ${
     room.guest ? `${room.guest.name} ${room.guest.wins}` : 'guest —'
   }`
+  const revealedWord =
+    round?.masked_word && !round.masked_word.includes('_')
+      ? round.masked_word
+      : null
 
   function onSubmitWord(event: FormEvent) {
     event.preventDefault()
@@ -114,6 +124,23 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
       setWordInput('')
       return state
     })
+  }
+
+  async function shareInvite() {
+    const link = inviteUrl(room.code)
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: 'Wilting Flower',
+          text: `Join my room with code ${room.code}`,
+          url: link,
+        })
+        return
+      } catch {
+        /* fall through to clipboard */
+      }
+    }
+    await navigator.clipboard?.writeText(link)
   }
 
   if (waitingForOpponent) {
@@ -144,6 +171,9 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
               onCopy={() => {
                 void navigator.clipboard?.writeText(room.code)
               }}
+              onShare={() => {
+                void shareInvite()
+              }}
             />
             <p className={styles.soft}>
               Hosted by {room.host.name} · Guest has not joined yet
@@ -157,12 +187,11 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
 
   if (roundOver) {
     const wilted = phase === 'setter_won'
+    const wordLine = revealedWord
+      ? `Word was ${revealedWord} · ${scoreLine}`
+      : scoreLine
     return (
       <section className={styles.board} data-screen="end">
-        <header className={styles.topBar}>
-          <p className={styles.brandMark}>Wilting Flower</p>
-          <p className={styles.soft}>Round {round?.number ?? 1} · Round over</p>
-        </header>
         <div className={styles.split}>
           <aside className={styles.artCol}>
             <OrchardPlant
@@ -172,24 +201,29 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
             />
             <BloomMeter bloomsLeft={bloomsLeft} />
           </aside>
-          <div className={styles.copyCol}>
-            <p className={styles.eyebrow}>Round over</p>
-            <h2 className={styles.display}>
-              {wilted ? (
-                <>
-                  The flower wilted.
-                  <br />
-                  The word stayed hidden.
-                </>
-              ) : (
-                <>
-                  The word was found.
-                  <br />
-                  The plant still stands.
-                </>
-              )}
-            </h2>
-            <p className={styles.soft}>{scoreLine}</p>
+          <div className={`${styles.copyCol} ${styles.copyColEnd}`}>
+            <p className={styles.brandMark}>Wilting Flower</p>
+            <div>
+              <p className={styles.eyebrow}>Round over</p>
+              <h2 className={styles.display}>
+                {wilted ? (
+                  <>
+                    The flower wilted.
+                    <br />
+                    The word stayed hidden.
+                  </>
+                ) : (
+                  <>
+                    The word was found.
+                    <br />
+                    The plant still stands.
+                  </>
+                )}
+              </h2>
+              <p className={styles.soft} style={{ marginTop: '0.75rem' }}>
+                {wordLine}
+              </p>
+            </div>
             <div className={styles.actions}>
               <GameButton
                 type="button"
@@ -212,6 +246,7 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
   }
 
   if (isSetter && awaitingWord) {
+    const letterCount = word.trim().length
     return (
       <section className={styles.board} data-screen="setter">
         <header className={styles.topBar}>
@@ -220,9 +255,6 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
             Round {round?.number ?? 1} · You set the word
             {opponent ? ` · ${opponent} is waiting` : null}
           </p>
-          <GameButton variant="ghost" type="button" onClick={onLeave}>
-            Leave
-          </GameButton>
         </header>
         <div className={styles.split}>
           <div className={styles.copyCol}>
@@ -245,7 +277,11 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
                 value={word}
                 onChange={(e) => setWordInput(e.target.value.toUpperCase())}
                 maxLength={32}
-                hint={`${word.trim().length || 0} letters · locked once you confirm`}
+                hint={
+                  letterCount
+                    ? `${letterCount} letter${letterCount === 1 ? '' : 's'}`
+                    : 'Letters only'
+                }
                 autoComplete="off"
                 spellCheck={false}
                 required
@@ -281,11 +317,11 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
           ) : null}
           {round && wrong > 0 ? (
             <p className={styles.artNote}>
-              {wrong} bloom{wrong === 1 ? '' : 's'} have fallen
+              {wrong === 1
+                ? 'One bloom has fallen'
+                : `${wrong} blooms have fallen`}
             </p>
-          ) : (
-            <p className={styles.artNote}>Full bloom</p>
-          )}
+          ) : null}
         </aside>
 
         <div className={styles.playCol}>
@@ -300,11 +336,17 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
                   : 'You set the word'}
             </p>
             <h2 className={styles.displaySm}>
-              {isGuesser && guessing
-                ? 'Pick a letter. A miss costs a bloom.'
-                : idleWaiting
-                  ? `Waiting for ${opponent}…`
-                  : 'Round in progress'}
+              {isGuesser && guessing ? (
+                <>
+                  Pick a letter.
+                  <br />
+                  A miss costs a bloom.
+                </>
+              ) : idleWaiting ? (
+                `Waiting for ${opponent}…`
+              ) : (
+                'Round in progress'
+              )}
             </h2>
           </div>
 

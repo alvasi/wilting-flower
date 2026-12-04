@@ -1,0 +1,42 @@
+# Design decisions
+
+A simple log of choices and why we made them. Add new bullets under the right category when something sticks. Keep each line short: **decision** — rationale.
+
+## Product
+
+- **Two-player casual word game** — friends kill time together; no accounts or solo mode for v1.
+- **Join with a short room code** — lowest friction to get both people in the same session.
+- **Six wrong guesses, then lose the round** — classic hangman tension without a gallows.
+- **Host/guest seats stay fixed; setter/guesser roles swap each round** — fair turn-taking without reshuffling who “owns” the room.
+
+## Architecture
+
+- **Python FastAPI backend + React/TypeScript frontend** — clear API boundary; typed models on both sides.
+- **In-memory rooms on the server** — fine for a prototype; no database until persistence matters.
+- **Browser polls room state** — simple sync for two clients without WebSockets yet.
+- **One API module on the client (`frontend/src/api/rooms.ts`)** — screens never talk HTTP directly.
+- **Custom UI under `frontend/src/components/`** — game chrome is first-class, not a generic UI kit.
+- **Art slots under `frontend/src/assets/flower/`** — stills and sprite sheets can be replaced without rewiring gameplay.
+
+## UX
+
+- **One job per screen** — landing is create *or* join; do not stack lobby and board.
+- **Dedicated host waiting state** — oversized code, copy/share, clear “waiting for friend.”
+- **Orientation bar in-room** — always show whether you are setting or guessing (and when you are waiting).
+- **Letter pad for guesses** — tap A–Z; disable used letters instead of free-text.
+- **Misses shown as the plant, not a number alone** — the metaphor *is* the progress meter.
+- **English UI for now** — ship one language first; room codes stay Latin characters for easy typing.
+
+## Visual design and art
+
+- **Orchard flower drops instead of hangman** — each miss drops a bloom; exhausted guesses wilt the whole plant.
+- **Seven still stages (0–6)** — stage art follows `wrong_guesses`; transparent, square-ish frames.
+- **Frame-by-frame sprite sheets for motion** — hand-drawn drop/wilt; plant stills hold the pose before/after.
+- **Placeholder art first** — stand-in SVGs/PNGs so engineering and art can move in parallel (export notes in `frontend/src/assets/flower/README.md`).
+
+## Design process
+
+- **Wireframe before full screens** — clickable flow to align on structure, then scaffold React.
+- **Component gallery in the app** — review custom controls and plant animation without a live room.
+- **Decision log in this file** — keep rationale here; keep asset how-tos next to the assets.
+- **EU-style git commits** — `type(scope): subject` with imperative, lowercase subject (see EU System git guidelines).

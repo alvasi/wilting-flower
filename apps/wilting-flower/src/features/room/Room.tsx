@@ -513,14 +513,10 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
 
             {setterWatching ? (
               <>
-                <LetterKeyboard
-                  className={styles.keyboardDesktop}
-                  guessedLetters={guessed}
-                  readOnly
-                />
-                {guessed.length > 0 ? (
-                  <div className={styles.triedRail}>
-                    <p className={styles.eyebrow}>Tried</p>
+                {/* Tried sits above the A–Z board so max-desktop doesn't clip it. */}
+                <div className={styles.triedRail}>
+                  <p className={styles.eyebrow}>Tried</p>
+                  {guessed.length > 0 ? (
                     <div className={styles.triedLetters}>
                       {guessed.map((letter) => {
                         const hit = Boolean(
@@ -537,8 +533,15 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
                         )
                       })}
                     </div>
-                  </div>
-                ) : null}
+                  ) : (
+                    <p className={styles.triedEmpty}>No letters yet</p>
+                  )}
+                </div>
+                <LetterKeyboard
+                  className={styles.keyboardDesktop}
+                  guessedLetters={guessed}
+                  readOnly
+                />
               </>
             ) : null}
           </div>

@@ -2,7 +2,7 @@
 
 Visual history of Wilting Flower’s UI. Each era keeps a few screenshots so we can see how the product look changed — not just what we decided in [`decisions.md`](decisions.md).
 
-Approved next look (era 04) is **editorial orchard / flower-led**, web-first. Implementation should match those frames unless this doc is updated first.
+**Current direction (era 05):** calligraphy chic on a paper field, bilingual brand (**Wilting Flower** / **花兒也謝了**). Implementation should match those frames unless this doc is updated first.
 
 ---
 
@@ -34,36 +34,68 @@ Cleaner plant silhouettes, segmented Create|Join, waiting as a share card with C
 
 ---
 
-## 04 · Editorial flower (approved prototype)
+## 04 · Editorial flower (superseded)
 
-Magazine pacing on desktop: split art panels, ink-forward CTAs, bloom meter, flower language (orchard / petal code / gardener / replant). Mobile is the same system compressed.
-
-### Lobby · desktop
+Magazine pacing and bloom meter on a full sage field. Useful study for web-first splits, but the all-over green washed out the plant and drifted from the original Chinese title’s tone.
 
 ![Editorial flower lobby desktop](design/evolution/04-editorial-flower-lobby-desktop.png)
 
-### Invite · desktop
-
 ![Editorial flower invite desktop](design/evolution/04-editorial-flower-invite-desktop.png)
-
-### Guess · desktop
 
 ![Editorial flower play desktop](design/evolution/04-editorial-flower-play-desktop.png)
 
-### Wilt ceremony · desktop
-
 ![Editorial flower wilt desktop](design/evolution/04-editorial-flower-wilt-desktop.png)
-
-### Lobby · mobile
 
 ![Editorial flower lobby mobile](design/evolution/04-editorial-flower-lobby-mobile.png)
 
+---
+
+## 05 · Calligraphy chic (current direction)
+
+Paper field + ink rules + one quiet leaf art panel. English product name with **花兒也謝了** as a **vertical-only** Chinese brand strip (not repeated under the English title). Plain game English; bloom meter and plant stay the miss metaphor.
+
+### Why this direction
+
+- **Closer to brand** — the game’s root title is **花兒也謝了**; showing that phrase ties the UI to the original name instead of a generic “orchard” costume.
+- **Stronger imagery** — warm paper and near-black ink give 留白 (open space) and contrast so the plant and blooms read as the hero, instead of competing with a mint-green page.
+- **Modern, not costume** — calligraphy cues (vertical title, ink bars, serif display) without festival red/gold kitsch or redundant 花 seals (花 is already in the title).
+- **Clearer copy** — Host / Join, bloom costs, wilt / word-found lines stay game-plain; metaphors stay in the picture, not in every sentence.
+
+### Lobby · desktop
+
+![Calligraphy chic lobby desktop](design/evolution/05-calligraphy-chic-lobby-desktop.png)
+
+### Invite · desktop
+
+![Calligraphy chic invite desktop](design/evolution/05-calligraphy-chic-invite-desktop.png)
+
+### Set word · desktop
+
+![Calligraphy chic setter desktop](design/evolution/05-calligraphy-chic-setter-desktop.png)
+
+### Guess · desktop
+
+![Calligraphy chic play desktop](design/evolution/05-calligraphy-chic-play-desktop.png)
+
+### Wilt · desktop
+
+![Calligraphy chic wilt desktop](design/evolution/05-calligraphy-chic-wilt-desktop.png)
+
+### Word found · desktop
+
+![Calligraphy chic win desktop](design/evolution/05-calligraphy-chic-win-desktop.png)
+
+### Lobby · mobile
+
+![Calligraphy chic lobby mobile](design/evolution/05-calligraphy-chic-lobby-mobile.png)
+
 ### Direction notes (locked for implementation)
 
-- **Web-first layouts** — desktop uses split plant/copy compositions; mobile stacks the same hierarchy.
-- **Bloom meter** — six petal dots are the miss UI alongside the plant stage.
-- **Flower copy** — open the orchard, petal code, tend the blooms, wilt, replant.
-- **Quiet chrome** — square rules, ink bars for primary actions, almost no pill clutter.
+- **Paper field** — near-white / warm paper page; deeper leaf wash only on the art panel.
+- **Bilingual brand** — Wilting Flower + vertical **花兒也謝了** only; no horizontal Chinese under the English title; no 花 chop.
+- **Web-first splits** — plant/art left or right; copy and controls on the paper side.
+- **Bloom meter** — six petal dots with the plant stage.
+- **Plain English** — Host a room / Join with a code; miss = bloom; round end says wilted or word found.
 
 ---
 

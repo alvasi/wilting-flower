@@ -69,8 +69,8 @@
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
 
-  /* Layout — web-first paper board */
-  --layout-max-width: 60rem;
+  /* Layout — full-bleed web board; copy keeps its own measure */
+  --layout-max-width: 100%;
   --layout-narrow: 26rem;
   --plant-max-width: 14rem;
   --mask-slot-min-width: 1.75rem;

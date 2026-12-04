@@ -7,6 +7,8 @@ on:
 
 jobs:
   api:
+    # Must match main ruleset required contexts: CI/api, CI/web
+    name: CI/api
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -20,6 +22,7 @@ jobs:
           uv run pytest -q
 
   web:
+    name: CI/web
     runs-on: ubuntu-latest
     defaults:
       run:

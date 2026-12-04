@@ -376,8 +376,16 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
           ) : null}
         </aside>
 
-        <div className={styles.playCol}>
-          <div>
+        <div
+          className={[
+            styles.playCol,
+            guesserPlaying ? styles.playColGuess : null,
+            setterWatching ? styles.playColSet : null,
+          ]
+            .filter(Boolean)
+            .join(' ')}
+        >
+          <div className={styles.playIntro}>
             <p className={styles.eyebrow}>
               {guesserPlaying
                 ? 'Your turn · guessing'
@@ -408,98 +416,118 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
             </h2>
           </div>
 
-          {round ? <MaskedWord maskedWord={round.masked_word} /> : null}
+          <div className={styles.playStack}>
+            {round ? <MaskedWord maskedWord={round.masked_word} /> : null}
 
-          {guesserPlaying ? (
-            <div className={styles.hintBlock}>
-              {hintText ? (
-                <>
-                  <p className={styles.hintLabel}>Hint</p>
-                  <p className={styles.hintQuote}>“{hintText}”</p>
+            {guesserPlaying ? (
+              <div
+                className={styles.hintBlock}
+                data-state={
+                  hintText
+                    ? 'arrived'
+                    : hintTyping
+                      ? 'typing'
+                      : hintRequested
+                        ? 'waiting'
+                        : 'idle'
+                }
+              >
+                {hintText ? (
+                  <>
+                    <p className={styles.hintLabel}>Hint</p>
+                    <p className={styles.hintQuote}>“{hintText}”</p>
+                    <GameButton
+                      variant="ghost"
+                      type="button"
+                      className={styles.hintAgain}
+                      disabled={busy || hintRequested}
+                      onClick={() => {
+                        void run(() => requestHint(code, playerId))
+                      }}
+                    >
+                      Ask again
+                    </GameButton>
+                  </>
+                ) : hintTyping ? (
+                  <p className={styles.typingLine} aria-live="polite">
+                    {setterName(room)} is writing a hint
+                    <span className={styles.dots} aria-hidden>
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                  </p>
+                ) : hintRequested ? (
+                  <p className={styles.hintWaiting}>Asking for a hint…</p>
+                ) : (
                   <GameButton
                     variant="secondary"
                     type="button"
-                    disabled={busy || hintRequested}
+                    className={styles.hintAsk}
+                    disabled={busy}
                     onClick={() => {
                       void run(() => requestHint(code, playerId))
                     }}
                   >
-                    Ask again
+                    Hint please
                   </GameButton>
-                </>
-              ) : hintTyping ? (
-                <p className={styles.typingLine} aria-live="polite">
-                  {setterName(room)} is writing a hint
-                  <span className={styles.dots} aria-hidden>
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                </p>
-              ) : hintRequested ? (
-                <p className={styles.soft}>Asking for a hint…</p>
-              ) : (
-                <GameButton
-                  variant="secondary"
-                  type="button"
-                  disabled={busy}
-                  onClick={() => {
-                    void run(() => requestHint(code, playerId))
-                  }}
-                >
-                  Hint please
-                </GameButton>
-              )}
-            </div>
-          ) : null}
+                )}
+              </div>
+            ) : null}
 
-          {guesserPlaying ? (
-            <LetterKeyboard
-              guessedLetters={guessed}
-              disabled={busy}
-              onGuess={(letter) => {
-                void run(() => guessLetter(code, playerId, letter))
-              }}
-            />
-          ) : null}
+            {guesserPlaying ? (
+              <LetterKeyboard
+                guessedLetters={guessed}
+                disabled={busy}
+                onGuess={(letter) => {
+                  void run(() => guessLetter(code, playerId, letter))
+                }}
+              />
+            ) : null}
+
+            {setterWatching ? (
+              <>
+                <LetterKeyboard
+                  className={styles.keyboardDesktop}
+                  guessedLetters={guessed}
+                  disabled
+                />
+                {guessed.length > 0 ? (
+                  <div className={styles.triedRail}>
+                    <p className={styles.eyebrow}>Tried</p>
+                    <div className={styles.triedLetters}>
+                      {guessed.map((letter) => {
+                        const hit = Boolean(
+                          round?.masked_word?.includes(letter),
+                        )
+                        return (
+                          <span
+                            key={letter}
+                            className={styles.triedLetter}
+                            data-hit={hit ? 'true' : 'false'}
+                          >
+                            {letter}
+                          </span>
+                        )
+                      })}
+                    </div>
+                  </div>
+                ) : null}
+              </>
+            ) : null}
+          </div>
 
           {setterWatching ? (
-            <>
-              <LetterKeyboard
-                className={styles.keyboardDesktop}
-                guessedLetters={guessed}
-                disabled
-              />
-              {guessed.length > 0 ? (
-                <div className={styles.triedRail}>
-                  <p className={styles.eyebrow}>Tried</p>
-                  <div className={styles.triedLetters}>
-                    {guessed.map((letter) => {
-                      const hit = Boolean(
-                        round?.masked_word?.includes(letter),
-                      )
-                      return (
-                        <span
-                          key={letter}
-                          className={styles.triedLetter}
-                          data-hit={hit ? 'true' : 'false'}
-                        >
-                          {letter}
-                        </span>
-                      )
-                    })}
-                  </div>
-                </div>
-              ) : null}
-              <form className={styles.hintForm} onSubmit={onSubmitHint}>
-                <p
-                  className={styles.eyebrow}
-                  data-accent={hintRequested ? 'true' : 'false'}
-                >
-                  {hintRequested
-                    ? `${opponent ?? 'Guesser'} asked for a hint`
-                    : 'Optional hint'}
-                </p>
+            <form className={styles.hintForm} onSubmit={onSubmitHint}>
+              <p
+                className={styles.eyebrow}
+                data-accent={hintRequested ? 'true' : 'false'}
+              >
+                {hintRequested
+                  ? `${opponent ?? 'Guesser'} asked for a hint`
+                  : 'Optional hint'}
+              </p>
+              <div className={styles.hintCompose}>
                 <TextField
                   label="Your hint"
                   name="hint-text"
@@ -514,8 +542,8 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
                 <GameButton type="submit" disabled={busy || !hintDraft.trim()}>
                   Send hint
                 </GameButton>
-              </form>
-            </>
+              </div>
+            </form>
           ) : null}
         </div>
       </div>

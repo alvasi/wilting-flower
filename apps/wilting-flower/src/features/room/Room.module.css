@@ -146,16 +146,70 @@
 }
 
 .playCol {
+  justify-content: flex-start;
+  gap: var(--space-lg);
+}
+
+.playColGuess {
+  gap: var(--space-md);
+}
+
+.playColSet {
   justify-content: space-between;
-  gap: var(--space-xl);
+  gap: var(--space-lg);
+}
+
+.playIntro {
+  flex-shrink: 0;
+}
+
+.playStack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  justify-content: center;
+}
+
+.playColGuess .playStack {
+  /* Keep word + hint + letters as one cluster, lifted off the floor */
+  justify-content: flex-start;
+  padding-top: clamp(0.75rem, 4vh, 2.5rem);
+  gap: var(--space-md);
+}
+
+.playColSet .playStack {
+  flex: 0 1 auto;
+  justify-content: flex-start;
+  padding-top: var(--space-sm);
+  gap: var(--space-md);
 }
 
 .hintBlock {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--space-sm);
   width: 100%;
+  max-width: 22rem;
+  min-height: 2.75rem;
+  text-align: center;
+}
+
+.hintBlock[data-state='arrived'] {
+  gap: var(--space-xs);
+  min-height: 0;
+}
+
+.hintAsk {
+  width: min(100%, 14rem);
+}
+
+.hintAgain {
+  margin-top: var(--space-2xs);
 }
 
 .hintLabel {
@@ -169,20 +223,29 @@
 
 .hintQuote {
   margin: 0;
-  max-width: 28rem;
+  width: 100%;
+  max-width: 22rem;
   font-family: var(--font-display);
-  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+  font-size: clamp(1.1rem, 2.2vw, 1.35rem);
   font-weight: var(--font-weight-semibold);
   line-height: 1.35;
   letter-spacing: -0.02em;
   border-bottom: 1px solid var(--color-ink);
-  padding-bottom: var(--space-sm);
+  padding: 0 0 var(--space-sm);
+}
+
+.hintWaiting {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  font-style: italic;
 }
 
 .typingLine {
   margin: 0;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.35rem;
   font-size: var(--text-sm);
   color: var(--color-muted);
@@ -213,10 +276,19 @@
 .hintForm {
   display: flex;
   flex-direction: column;
+  gap: var(--space-sm);
+  width: 100%;
+  max-width: 28rem;
+  flex-shrink: 0;
+  padding-top: var(--space-md);
+  border-top: 1px solid color-mix(in srgb, var(--color-ink) 14%, transparent);
+}
+
+.hintCompose {
+  display: flex;
+  flex-direction: column;
   gap: var(--space-md);
   width: 100%;
-  max-width: 26rem;
-  margin-top: auto;
 }
 
 .hintForm .eyebrow[data-accent='true'] {
@@ -315,12 +387,26 @@
     display: flex;
   }
 
+  .playColGuess .playStack {
+    padding-top: var(--space-sm);
+    gap: var(--space-md);
+  }
+
+  .hintAsk,
   .hintBlock :global(button),
   .hintForm :global(button) {
     width: 100%;
   }
 
+  .hintBlock {
+    max-width: none;
+  }
+
   .hintForm {
     max-width: none;
+  }
+
+  .hintCompose {
+    gap: var(--space-sm);
   }
 }

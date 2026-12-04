@@ -8,15 +8,10 @@ masked_word instead.
 Seat is the chair (host or guest) and stays put. Role is setter or guesser
 and swaps each round. Both are needed because a player's chair and their
 job are different facts.
-
-Add:
-- new_player_id(): a fresh id, such as uuid4().hex. create_room in game.py
-  calls it when it builds a Player.
-- Room.current_round: the last item of rounds, or None. game.py uses it
-  instead of reaching into rounds[-1] from several functions.
 """
 
 from enum import StrEnum
+from uuid import uuid4
 
 from pydantic import BaseModel, Field
 
@@ -47,6 +42,10 @@ class Role(StrEnum):
     GUESSER = "guesser"
 
 
+def new_player_id() -> str:
+    return uuid4().hex
+
+
 class Player(BaseModel):
     id: str
     name: str
@@ -70,3 +69,9 @@ class Room(BaseModel):
     host: Player
     guest: Player | None = None
     rounds: list[Round] = Field(default_factory=list)
+
+    @property
+    def current_round(self) -> Round | None:
+        if not self.rounds:
+            return None
+        return self.rounds[-1]

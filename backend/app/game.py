@@ -1,65 +1,155 @@
 """Hangman rules, with no HTTP.
 
-routers/rooms.py is the caller. A handler gets a Room from deps.py, calls
-one function here, then store.save, then returns to_room_state. This file
-changes models.Room. It does not build status codes or read headers.
-
 When a move is illegal (wrong player, wrong phase, third person joining),
 raise ValueError. The handler in routers/rooms.py turns that into HTTP 400.
-
-to_room_state is the bridge to schemas.py. It fills you_are and your_role
-for the player_id the handler passes in, and it builds masked_word.
-secret_word stays on the Round.
-
-Write these. A round allows Round.max_wrong_guesses misses (6).
-
-- create_room(store, player_name) -> Room
-    Waiting room with a host and a session code from store.new_code().
-    Player id from new_player_id().
-- join_room(room, player_name) -> None
-    Second player joins. Status becomes playing. Open round 1 with the host
-    as setter and the guest as guesser, phase awaiting_word.
-    Reject a third player.
-- set_word(room, player_id, word) -> None
-    Current setter only, while the phase is awaiting_word.
-    Store the word in uppercase. Phase becomes guessing.
-- guess_letter(room, player_id, letter) -> None
-    Current guesser only, while the phase is guessing. One new letter.
-    A hit shows in the mask. A miss increments wrong_guesses.
-    Completing the word is guesser_won. Reaching max_wrong_guesses is setter_won.
-    Increment the winner's wins.
-- start_next_round(room) -> None
-    Only after the current round has a winner.
-    The previous guesser becomes the setter.
-- to_room_state(room, player_id) -> RoomState
-    Fill you_are and your_role. Use a masked word such as "_A__E".
-    Leave secret_word off the response.
 """
 
-from app.models import Room
-from app.schemas import RoomState
+from app.models import (
+    Player,
+    Role,
+    Room,
+    RoomStatus,
+    Round,
+    RoundPhase,
+    Seat,
+    new_player_id,
+)
+from app.schemas import PlayerState, RoomState, RoundState
 from app.store import RoomStore
 
 
 def create_room(store: RoomStore, player_name: str) -> Room:
-    raise NotImplementedError
+    room = Room(
+        code=store.new_code(),
+        host=Player(id=new_player_id(), name=player_name),
+    )
+    store.save(room)
+    return room
 
 
 def join_room(room: Room, player_name: str) -> None:
-    raise NotImplementedError
+    if room.guest is not None or room.status != RoomStatus.WAITING:
+        raise ValueError("room is full")
+    guest = Player(id=new_player_id(), name=player_name)
+    room.guest = guest
+    room.status = RoomStatus.PLAYING
+    room.rounds.append(
+        Round(
+            number=1,
+            setter_id=room.host.id,
+            guesser_id=guest.id,
+            phase=RoundPhase.AWAITING_WORD,
+        )
+    )
 
 
 def set_word(room: Room, player_id: str, word: str) -> None:
-    raise NotImplementedError
+    round_ = room.current_round
+    if round_ is None:
+        raise ValueError("no active round")
+    if round_.phase != RoundPhase.AWAITING_WORD:
+        raise ValueError("round is not waiting for a word")
+    if player_id != round_.setter_id:
+        raise ValueError("only the setter can set the word")
+    round_.secret_word = word.upper()
+    round_.phase = RoundPhase.GUESSING
 
 
 def guess_letter(room: Room, player_id: str, letter: str) -> None:
-    raise NotImplementedError
+    round_ = room.current_round
+    if round_ is None or round_.secret_word is None:
+        raise ValueError("no word to guess")
+    if round_.phase != RoundPhase.GUESSING:
+        raise ValueError("round is not accepting guesses")
+    if player_id != round_.guesser_id:
+        raise ValueError("only the guesser can guess")
+
+    guess = letter.upper()
+    if guess in round_.guessed_letters:
+        raise ValueError("letter already guessed")
+
+    round_.guessed_letters.append(guess)
+    if guess not in round_.secret_word:
+        round_.wrong_guesses += 1
+        if round_.wrong_guesses >= round_.max_wrong_guesses:
+            round_.phase = RoundPhase.SETTER_WON
+            _player_by_id(room, round_.setter_id).wins += 1
+        return
+
+    if all(ch in round_.guessed_letters for ch in round_.secret_word):
+        round_.phase = RoundPhase.GUESSER_WON
+        _player_by_id(room, round_.guesser_id).wins += 1
 
 
 def start_next_round(room: Room) -> None:
-    raise NotImplementedError
+    round_ = room.current_round
+    if round_ is None:
+        raise ValueError("no active round")
+    if round_.phase not in (RoundPhase.GUESSER_WON, RoundPhase.SETTER_WON):
+        raise ValueError("round is not finished")
+    if room.guest is None:
+        raise ValueError("guest required")
+
+    room.rounds.append(
+        Round(
+            number=round_.number + 1,
+            setter_id=round_.guesser_id,
+            guesser_id=round_.setter_id,
+            phase=RoundPhase.AWAITING_WORD,
+        )
+    )
 
 
 def to_room_state(room: Room, player_id: str) -> RoomState:
-    raise NotImplementedError
+    you_are: Seat | None = None
+    if player_id == room.host.id:
+        you_are = Seat.HOST
+    elif room.guest is not None and player_id == room.guest.id:
+        you_are = Seat.GUEST
+
+    your_role: Role | None = None
+    round_ = room.current_round
+    round_state: RoundState | None = None
+    if round_ is not None:
+        if player_id == round_.setter_id:
+            your_role = Role.SETTER
+        elif player_id == round_.guesser_id:
+            your_role = Role.GUESSER
+        round_state = RoundState(
+            number=round_.number,
+            phase=round_.phase,
+            setter_id=round_.setter_id,
+            guesser_id=round_.guesser_id,
+            masked_word=_mask(round_.secret_word, round_.guessed_letters),
+            guessed_letters=list(round_.guessed_letters),
+            wrong_guesses=round_.wrong_guesses,
+            max_wrong_guesses=round_.max_wrong_guesses,
+        )
+
+    return RoomState(
+        code=room.code,
+        status=room.status,
+        host=_player_state(room.host),
+        guest=_player_state(room.guest) if room.guest else None,
+        you_are=you_are,
+        your_role=your_role,
+        current_round=round_state,
+    )
+
+
+def _player_by_id(room: Room, player_id: str) -> Player:
+    if room.host.id == player_id:
+        return room.host
+    if room.guest is not None and room.guest.id == player_id:
+        return room.guest
+    raise ValueError("unknown player")
+
+
+def _player_state(player: Player) -> PlayerState:
+    return PlayerState(id=player.id, name=player.name, wins=player.wins)
+
+
+def _mask(secret: str | None, guessed: list[str]) -> str | None:
+    if secret is None:
+        return None
+    return "".join(ch if ch in guessed else "_" for ch in secret)

@@ -32,18 +32,20 @@ Open two browser windows on the Vite URL. Create a room in one, join with the co
 
 Target UI: **https://alvasi.github.io/wilting-flower/**
 
-1. **API (Render)**  
-   - Render → New → Blueprint → select this repo (`render.yaml`).  
-   - Copy the service URL (e.g. `https://wilting-flower-api.onrender.com`).
+1. **API (Render)** — Blueprint or Web Service from `services/api`  
+   (`https://wilting-flower-api.onrender.com`).
+2. **GitHub Pages** → Source: **GitHub Actions**  
+   Production API URL lives in `apps/wilting-flower/.env.production`  
+   (public; optional Actions secret `VITE_API_BASE` overrides it).
+3. Merge to `main` or run **Deploy GitHub Pages**. The build **fails** if the
+   bundle does not include the Render host (prevents “Request failed” to Pages).
 
-2. **GitHub Actions secret**  
-   - Repo → Settings → Secrets and variables → Actions  
-   - Name: `VITE_API_BASE`  
-   - Value: that Render URL (no trailing slash)
+## Tests
 
-3. **GitHub Pages**  
-   - Repo → Settings → Pages → Source: **GitHub Actions**  
-   - Merge to `main` (or run **Deploy GitHub Pages** workflow).  
-   - Site: `https://alvasi.github.io/wilting-flower/`
+```bash
+npm test          # API pytest + web vitest
+npm run test:api
+npm run test:web
+```
 
 Phones open the Pages URL; both players use the same hosted API via room codes.

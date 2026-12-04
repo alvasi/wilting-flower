@@ -15,6 +15,8 @@ A simple log of choices and why we made them. Add new bullets under the right ca
 - **Python FastAPI backend + React/TypeScript frontend** — clear API boundary; typed models on both sides.
 - **Rooms tagged with `game_id`** — shared lobby/API without assuming one game forever.
 - **UI on GitHub Pages, API on Render** — static portfolio URL (`alvasi.github.io/wilting-flower`) cannot run FastAPI; split is the usual pattern.
+- **Production API URL in `.env.production`** — public Render origin must be baked into the Pages build; empty `VITE_API_BASE` made create-room hit GitHub (405) and look like “Request failed.”
+- **CI guards the bundle** — Pages deploy greps for the Render host; API/web unit tests cover create/join errors.
 - **In-memory rooms on the server** — fine for a prototype; no database until persistence matters.
 - **Browser polls room state** — simple sync for two clients without WebSockets yet.
 - **One API module on the client (`apps/wilting-flower/src/api/rooms.ts`)** — screens never talk HTTP directly; `VITE_API_BASE` for production.
@@ -33,6 +35,8 @@ A simple log of choices and why we made them. Add new bullets under the right ca
 ## Visual design and art
 
 - **Shared design tokens for space, type, radius, and controls** — components use `--space-*`, `--text-*`, `--radius-*`, `--control-*` so the UI stays consistent when art and screens evolve (`apps/wilting-flower/src/styles/tokens.css`).
+- **Orchard mist palette (leaf + blossom)** — cool field greens with rose petals; avoid generic cream/terracotta AI defaults.
+- **Lobby is product, not scaffold** — brand + plant + one create/join mode; component gallery only in local `import.meta.env.DEV`.
 - **Orchard flower drops instead of hangman** — each miss drops a bloom; exhausted guesses wilt the whole plant.
 - **Seven still stages (0–6)** — stage art follows `wrong_guesses`; transparent, square-ish frames.
 - **Frame-by-frame sprite sheets for motion** — hand-drawn drop/wilt; plant stills hold the pose before/after.

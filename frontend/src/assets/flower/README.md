@@ -1,6 +1,8 @@
-# Orchard plant stage art
+# Orchard plant art
 
-Replace these placeholder SVGs with final drawings. `OrchardPlant` picks a file from `wrong_guesses` (0–6).
+## Still stages (SVG)
+
+Replace these placeholder SVGs with final drawings. `OrchardPlant` picks a file from `wrong_guesses` (0–6) **after** any miss animation finishes.
 
 | File | Stage | Meaning |
 |------|-------|---------|
@@ -12,4 +14,28 @@ Replace these placeholder SVGs with final drawings. `OrchardPlant` picks a file 
 | `flower-stage-5.svg` | 5 | Five flowers dropped (one left) |
 | `flower-stage-6.svg` | 6 | Guesses exhausted — entire plant wilted |
 
-Keep a square-ish viewBox (placeholders use `0 0 200 200`) so the plant scales cleanly on mobile and desktop.
+Keep a square-ish viewBox (placeholders use `0 0 200 200`) and a **transparent** background.
+
+## Sprite sheets (frame-by-frame motion)
+
+Stand-ins live next to this README. `OrchardPlant` plays them when `wrongGuesses` increases:
+
+| File | When | Spec (stand-in) |
+|------|------|-----------------|
+| `flower-drop.png` | Each miss before the last | 8 frames × 128×128, horizontal strip, 12 fps |
+| `flower-wilt.png` | Final miss (stage → 6) | same layout |
+
+Also mirrored in `sprites.json` and `sprites.ts` — **update all three** if you change frame size or count.
+
+### Authoring checklist
+
+- Format: **PNG or WebP**, transparent background
+- Layout: **horizontal strip** (or grid — then set `columns` in `sprites.ts`)
+- Cell size: fixed, e.g. **256×256** or **512×512** @2x
+- Frame count: **8–12** for drop; optional separate wilt sheet
+- Start ≈ bloom on plant; end ≈ off-canvas / faded
+- Drop sheet is **reused** every miss; plant stills carry the stage change
+
+### Runtime
+
+`SpriteSheetPlayer` advances `background-position` one cell per frame, then `OrchardPlant` swaps to the next stage still.

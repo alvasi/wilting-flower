@@ -346,6 +346,14 @@
   font-size: var(--text-sm);
 }
 
+.fieldNote {
+  margin: var(--space-sm) 0 0;
+  max-width: 24rem;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
 @keyframes pulseDot {
   50% {
     opacity: 1;

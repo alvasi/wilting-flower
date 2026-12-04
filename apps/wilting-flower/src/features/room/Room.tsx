@@ -21,6 +21,7 @@ import type { RoomState } from '../../types/room.ts'
 import styles from './Room.module.css'
 
 const POLL_MS = 1000
+const WORD_CONSTRAINTS = 'Letters and spaces only · up to 32 characters'
 
 export type RoomProps = {
   code: string
@@ -45,10 +46,12 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
   const [room, setRoom] = useState<RoomState | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [word, setWordInput] = useState('')
+  const [wordNotice, setWordNotice] = useState(false)
   const [hintDraft, setHintDraft] = useState('')
   const [busy, setBusy] = useState(false)
   const typingSent = useRef(false)
   const blurTimer = useRef<number | null>(null)
+  const wordNoticeTimer = useRef<number | null>(null)
 
   useEffect(() => {
     let cancelled = false
@@ -76,6 +79,7 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
       cancelled = true
       window.clearInterval(id)
       if (blurTimer.current) window.clearTimeout(blurTimer.current)
+      if (wordNoticeTimer.current) window.clearTimeout(wordNoticeTimer.current)
     }
   }, [code, playerId])
 
@@ -138,11 +142,26 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
     event.preventDefault()
     const next = word.trim()
     if (!next) return
-    void run(async () => {
-      const state = await setWord(code, playerId, next)
-      setWordInput('')
-      return state
-    })
+    setBusy(true)
+    setError(null)
+    void (async () => {
+      try {
+        const state = await setWord(code, playerId, next)
+        setRoom(state)
+        setWordInput('')
+        setWordNotice(false)
+      } catch (err) {
+        const message = err instanceof Error ? err.message : 'Could not lock in that word'
+        // Character / length rules stay under the field — not a page toast.
+        if (/letter|space|character|32/i.test(message)) {
+          setWordNotice(true)
+        } else {
+          setError(message)
+        }
+      } finally {
+        setBusy(false)
+      }
+    })()
   }
 
   function onSubmitHint(event: FormEvent) {
@@ -315,8 +334,7 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
               {opponent ? `${opponent} cannot see.` : 'your friend cannot see.'}
             </h2>
             <p className={styles.lede}>
-              Letters and spaces are fine — up to 32 characters. When you lock
-              it in, guessing starts with six blooms on the plant.
+              When you lock it in, guessing starts with six blooms on the plant.
             </p>
           </div>
           <div className={styles.formCol}>
@@ -326,18 +344,29 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
                 name="secret-word"
                 value={word}
                 onChange={(e) => {
-                  const next = e.target.value
-                    .toUpperCase()
-                    .replace(/[^A-Z\s]/g, '')
-                    .slice(0, 32)
+                  const raw = e.target.value.toUpperCase()
+                  const next = raw.replace(/[^A-Z\s]/g, '').slice(0, 32)
+                  const rejected =
+                    raw !== next || e.target.value.length > 32
+                  if (rejected) {
+                    setWordNotice(true)
+                    if (wordNoticeTimer.current) {
+                      window.clearTimeout(wordNoticeTimer.current)
+                    }
+                    wordNoticeTimer.current = window.setTimeout(() => {
+                      setWordNotice(false)
+                    }, 2400)
+                  }
                   setWordInput(next)
                 }}
                 maxLength={32}
                 hint={
                   letterCount
                     ? `${letterCount} letter${letterCount === 1 ? '' : 's'} · ${charCount}/32`
-                    : 'Letters and spaces · up to 32'
+                    : undefined
                 }
+                message={WORD_CONSTRAINTS}
+                messageTone={wordNotice ? 'attention' : 'muted'}
                 autoComplete="off"
                 spellCheck={false}
                 required
@@ -346,9 +375,9 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
                 Lock in word
               </GameButton>
             </form>
+            {error ? <p className={styles.fieldNote}>{error}</p> : null}
           </div>
         </div>
-        {error ? <p className={styles.error}>{error}</p> : null}
       </section>
     )
   }

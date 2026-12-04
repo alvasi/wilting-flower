@@ -51,3 +51,13 @@
   font-size: var(--text-sm);
   color: var(--color-muted);
 }
+
+.message {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  line-height: 1.4;
+}
+
+.message[data-tone='attention'] {
+  color: var(--color-ink);
+}

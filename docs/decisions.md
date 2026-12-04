@@ -35,8 +35,11 @@ A simple log of choices and why we made them. Add new bullets under the right ca
 ## Visual design and art
 
 - **Shared design tokens for space, type, radius, and controls** — components use `--space-*`, `--text-*`, `--radius-*`, `--control-*` so the UI stays consistent when art and screens evolve (`apps/wilting-flower/src/styles/tokens.css`).
-- **Orchard mist palette (leaf + blossom)** — cool field greens with rose petals; avoid generic cream/terracotta AI defaults.
-- **Lobby is product, not scaffold** — brand + plant + one create/join mode; component gallery only in local `import.meta.env.DEV`.
+- **Calligraphy chic on a paper field (era 05)** — warm paper page, ink rules, leaf wash only on the art panel; stronger contrast so the plant and blooms carry the imagery (`docs/design-evolution.md`).
+- **Bilingual brand: Wilting Flower + 花兒也謝了** — closer to the original game title; Chinese appears as vertical title / subtitle, not as decorative seal spam (no redundant 花 chop — 花 is already in the name).
+- **Plain English, metaphor in the picture** — Host / Join, bloom costs, wilt vs word-found; avoid overworked orchard/brush idioms in every line.
+- **Full-page sage / mint field rejected** — green-on-green flattened hierarchy and felt less brand-specific than ink-on-paper.
+- **Lobby is product, not scaffold** — brand + plant + one create/join path; component gallery only in local `import.meta.env.DEV`.
 - **Orchard flower drops instead of hangman** — each miss drops a bloom; exhausted guesses wilt the whole plant.
 - **Seven still stages (0–6)** — stage art follows `wrong_guesses`; transparent, square-ish frames.
 - **Frame-by-frame sprite sheets for motion** — hand-drawn drop/wilt; plant stills hold the pose before/after.
@@ -47,6 +50,6 @@ A simple log of choices and why we made them. Add new bullets under the right ca
 - **Wireframe before full screens** — clickable flow to align on structure, then scaffold React.
 - **Component gallery in the app** — review custom controls and plant animation without a live room.
 - **Design evolution screenshots** — eras live in `docs/design-evolution.md` with PNGs under `docs/design/evolution/` so visual changes stay reviewable.
-- **Editorial flower direction approved (era 04)** — web-first split layouts, bloom meter, flower-led copy; implement to match those frames unless the evolution doc is updated first.
+- **Era 05 locked for implementation** — calligraphy chic / paper field + 花兒也謝了; era 04 kept as a superseded study.
 - **Decision log in this file** — keep rationale here; keep asset how-tos next to the assets.
 - **EU-style git commits** — `type(scope): subject` with imperative, lowercase subject (see EU System git guidelines).

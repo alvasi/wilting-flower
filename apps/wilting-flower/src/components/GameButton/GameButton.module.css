@@ -6,26 +6,29 @@
   gap: var(--space-sm);
   min-height: var(--control-height);
   padding: var(--control-pad-y) var(--control-pad-x);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   border: var(--control-border-width) solid transparent;
   font-family: var(--font-body);
-  font-size: var(--text-base);
+  font-size: var(--text-xs);
   font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-eyebrow);
+  text-transform: uppercase;
   cursor: pointer;
   transition:
     transform var(--duration-fast) ease,
     filter var(--duration-fast) ease,
-    background var(--duration-fast) ease;
+    background var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
 }
 
 .button:disabled {
-  opacity: 0.45;
+  opacity: 0.4;
   cursor: default;
 }
 
 .button:not(:disabled):hover {
-  filter: brightness(1.04);
-  transform: translateY(-1px);
+  filter: brightness(1.05);
 }
 
 .button:not(:disabled):active {
@@ -33,21 +36,26 @@
 }
 
 .primary {
-  background: var(--color-accent);
+  background: var(--color-ink);
   color: var(--color-on-accent);
-  border-color: color-mix(in srgb, var(--color-ink) 12%, var(--color-accent));
+  border-color: var(--color-ink);
 }
 
 .secondary {
-  background: var(--color-petal);
+  background: transparent;
   color: var(--color-ink);
-  border-color: color-mix(in srgb, var(--color-petal-deep) 50%, transparent);
+  border-color: var(--color-ink);
 }
 
 .ghost {
   background: transparent;
-  color: var(--color-accent);
-  border-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
+  color: var(--color-muted);
+  border-color: transparent;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: var(--text-sm);
+  min-height: auto;
+  padding: var(--space-2xs) 0;
 }
 
 .label {

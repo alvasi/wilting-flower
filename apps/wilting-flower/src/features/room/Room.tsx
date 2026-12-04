@@ -6,13 +6,12 @@ import {
   startNextRound,
 } from '../../api/rooms.ts'
 import {
+  BloomMeter,
   GameButton,
   LetterKeyboard,
   MaskedWord,
   OrchardPlant,
-  OrientationBar,
   RoomCodeDisplay,
-  ScoreBoard,
   TextField,
 } from '../../components/index.ts'
 import type { RoomState } from '../../types/room.ts'
@@ -76,10 +75,10 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
   if (!room) {
     return (
       <section className={styles.root}>
-        <p>Loading room…</p>
+        <p>Loading orchard…</p>
         {error ? <p className={styles.error}>{error}</p> : null}
         <GameButton variant="ghost" type="button" onClick={onLeave}>
-          Leave
+          Leave orchard
         </GameButton>
       </section>
     )
@@ -99,24 +98,12 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
     !waitingForOpponent &&
     ((isSetter && guessing) || (isGuesser && awaitingWord))
 
-  const players = [
-    {
-      name: room.host.name,
-      wins: room.host.wins,
-      seat: 'host' as const,
-      active: room.you_are === 'host',
-    },
-    ...(room.guest
-      ? [
-          {
-            name: room.guest.name,
-            wins: room.guest.wins,
-            seat: 'guest' as const,
-            active: room.you_are === 'guest',
-          },
-        ]
-      : []),
-  ]
+  const maxWrong = round?.max_wrong_guesses ?? 6
+  const wrong = round?.wrong_guesses ?? 0
+  const bloomsLeft = Math.max(maxWrong - wrong, 0)
+  const scoreLine = `${room.host.name} ${room.host.wins} · ${
+    room.guest ? `${room.guest.name} ${room.guest.wins}` : 'guest —'
+  }`
 
   function onSubmitWord(event: FormEvent) {
     event.preventDefault()
@@ -129,102 +116,218 @@ export function Room({ code, playerId, onLeave }: RoomProps) {
     })
   }
 
-  return (
-    <section className={styles.root}>
-      <header className={styles.header}>
-        <div>
-          <p className={styles.meta}>
-            Room {room.code}
-            {round ? ` · Round ${round.number}` : null}
-          </p>
-          <h2>{waitingForOpponent ? 'Waiting for a friend' : 'Play'}</h2>
+  if (waitingForOpponent) {
+    return (
+      <section className={styles.board} data-screen="invite">
+        <header className={styles.topBar}>
+          <p className={styles.brandMark}>Wilting Flower</p>
+          <GameButton variant="ghost" type="button" onClick={onLeave}>
+            Leave orchard
+          </GameButton>
+        </header>
+        <div className={styles.split}>
+          <aside className={styles.artCol}>
+            <OrchardPlant wrongGuesses={0} animateMisses={false} />
+            <p className={styles.artNote}>
+              The plant waits full bloom until your friend arrives.
+            </p>
+          </aside>
+          <div className={styles.copyCol}>
+            <p className={styles.eyebrow}>Bloom open · waiting on a friend</p>
+            <h2 className={styles.display}>
+              Share this petal code.
+              <br />
+              The round roots when they join.
+            </h2>
+            <RoomCodeDisplay
+              code={room.code}
+              onCopy={() => {
+                void navigator.clipboard?.writeText(room.code)
+              }}
+            />
+            <p className={styles.soft}>
+              {room.host.name} tends the orchard · Guest bud still closed
+            </p>
+          </div>
         </div>
-        <GameButton variant="ghost" type="button" onClick={onLeave}>
-          Leave
-        </GameButton>
+        {error ? <p className={styles.error}>{error}</p> : null}
+      </section>
+    )
+  }
+
+  if (roundOver) {
+    const wilted = phase === 'setter_won'
+    return (
+      <section className={styles.board} data-screen="end">
+        <header className={styles.topBar}>
+          <p className={styles.brandMark}>Wilting Flower</p>
+          <p className={styles.soft}>
+            Round {round?.number ?? 1} · {wilted ? 'petals spent' : 'orchard saved'}
+          </p>
+        </header>
+        <div className={styles.split}>
+          <aside className={styles.artCol}>
+            <OrchardPlant
+              wrongGuesses={wrong}
+              maxWrong={maxWrong}
+              animateMisses={false}
+            />
+            <BloomMeter bloomsLeft={bloomsLeft} />
+          </aside>
+          <div className={styles.copyCol}>
+            <p className={styles.eyebrow}>
+              {wilted ? 'The orchard wilted' : 'The orchard held'}
+            </p>
+            <h2 className={styles.display}>
+              {wilted ? (
+                <>
+                  Every bloom fell.
+                  <br />
+                  The gardener wins.
+                </>
+              ) : (
+                <>
+                  The word was found.
+                  <br />
+                  The blooms remain.
+                </>
+              )}
+            </h2>
+            <p className={styles.soft}>{scoreLine}</p>
+            <div className={styles.actions}>
+              <GameButton
+                type="button"
+                disabled={busy}
+                onClick={() => {
+                  void run(() => startNextRound(code, playerId))
+                }}
+              >
+                Replant next round
+              </GameButton>
+              <GameButton variant="secondary" type="button" onClick={onLeave}>
+                Leave orchard
+              </GameButton>
+            </div>
+          </div>
+        </div>
+        {error ? <p className={styles.error}>{error}</p> : null}
+      </section>
+    )
+  }
+
+  if (isSetter && awaitingWord) {
+    return (
+      <section className={styles.board} data-screen="setter">
+        <header className={styles.topBar}>
+          <p className={styles.brandMark}>Wilting Flower</p>
+          <p className={styles.soft}>
+            Round {round?.number ?? 1} · You plant the word
+            {opponent ? ` · ${opponent} waits among the blooms` : null}
+          </p>
+          <GameButton variant="ghost" type="button" onClick={onLeave}>
+            Leave
+          </GameButton>
+        </header>
+        <div className={styles.split}>
+          <div className={styles.copyCol}>
+            <p className={styles.eyebrow}>You are the gardener</p>
+            <h2 className={styles.display}>
+              Plant a secret
+              <br />
+              in the orchard.
+            </h2>
+            <p className={styles.lede}>
+              {opponent ?? 'Your friend'} never sees the word. When you lock it,
+              six blooms open — and guessing begins.
+            </p>
+            <div className={styles.inlinePlant}>
+              <OrchardPlant wrongGuesses={0} animateMisses={false} />
+            </div>
+          </div>
+          <div className={styles.formCol}>
+            <form className={styles.form} onSubmit={onSubmitWord}>
+              <TextField
+                label="Secret word · letters only"
+                name="secret-word"
+                value={word}
+                onChange={(e) => setWordInput(e.target.value.toUpperCase())}
+                maxLength={32}
+                hint="Locked once you confirm · the plant stays full until the first miss"
+                autoComplete="off"
+                spellCheck={false}
+                required
+              />
+              <GameButton type="submit" disabled={busy || !word.trim()}>
+                Lock into the soil
+              </GameButton>
+            </form>
+          </div>
+        </div>
+        {error ? <p className={styles.error}>{error}</p> : null}
+      </section>
+    )
+  }
+
+  return (
+    <section className={styles.board} data-screen="play">
+      <header className={styles.topBar}>
+        <p className={styles.brandMark}>Wilting Flower</p>
+        <div className={styles.topMeta}>
+          {round ? <BloomMeter bloomsLeft={bloomsLeft} /> : null}
+          <p className={styles.soft}>{scoreLine}</p>
+          <GameButton variant="ghost" type="button" onClick={onLeave}>
+            Leave
+          </GameButton>
+        </div>
       </header>
 
-      {waitingForOpponent ? (
-        <RoomCodeDisplay
-          code={room.code}
-          onCopy={() => {
-            void navigator.clipboard?.writeText(room.code)
-          }}
-        />
-      ) : null}
+      <div className={styles.split}>
+        <aside className={styles.artCol}>
+          {round ? (
+            <OrchardPlant wrongGuesses={wrong} maxWrong={maxWrong} />
+          ) : null}
+          {round && wrong > 0 ? (
+            <p className={styles.artNote}>
+              {wrong} petal{wrong === 1 ? '' : 's'} already fallen
+            </p>
+          ) : (
+            <p className={styles.artNote}>Full bloom — tend carefully</p>
+          )}
+        </aside>
 
-      {room.your_role && opponent ? (
-        <OrientationBar
-          role={room.your_role}
-          opponentName={opponent}
-          waiting={Boolean(idleWaiting || waitingForOpponent)}
-        />
-      ) : null}
+        <div className={styles.playCol}>
+          <div>
+            <p className={styles.eyebrow}>
+              {isGuesser
+                ? idleWaiting
+                  ? `Waiting for ${opponent ?? 'friend'}`
+                  : 'You are guessing · tend the blooms'
+                : idleWaiting
+                  ? `Waiting for ${opponent ?? 'friend'}`
+                  : 'You set the word · watch the orchard'}
+            </p>
+            <h2 className={styles.displaySm}>
+              {isGuesser && guessing
+                ? 'Pick a letter before another flower drops'
+                : idleWaiting
+                  ? `Waiting for ${opponent}…`
+                  : 'The orchard is live'}
+            </h2>
+          </div>
 
-      <ScoreBoard players={players} />
+          {round ? <MaskedWord maskedWord={round.masked_word} /> : null}
 
-      {round ? (
-        <OrchardPlant
-          wrongGuesses={round.wrong_guesses}
-          maxWrong={round.max_wrong_guesses}
-        />
-      ) : null}
-
-      {round && !waitingForOpponent ? (
-        <MaskedWord maskedWord={round.masked_word} />
-      ) : null}
-
-      {isSetter && awaitingWord ? (
-        <form className={styles.form} onSubmit={onSubmitWord}>
-          <TextField
-            label="Secret word"
-            name="secret-word"
-            value={word}
-            onChange={(e) => setWordInput(e.target.value.toUpperCase())}
-            maxLength={32}
-            hint="Letters only — your opponent will not see this"
-            autoComplete="off"
-            spellCheck={false}
-            required
-          />
-          <GameButton type="submit" disabled={busy || !word.trim()}>
-            Lock in word
-          </GameButton>
-        </form>
-      ) : null}
-
-      {isGuesser && guessing ? (
-        <LetterKeyboard
-          guessedLetters={round?.guessed_letters ?? []}
-          disabled={busy}
-          onGuess={(letter) => {
-            void run(() => guessLetter(code, playerId, letter))
-          }}
-        />
-      ) : null}
-
-      {idleWaiting && opponent ? (
-        <p className={styles.waiting}>Waiting for {opponent}…</p>
-      ) : null}
-
-      {roundOver ? (
-        <div className={styles.result}>
-          <p>
-            {phase === 'guesser_won'
-              ? 'The guesser got the word.'
-              : 'The plant wilted — setter wins the round.'}
-          </p>
-          <GameButton
-            type="button"
-            disabled={busy}
-            onClick={() => {
-              void run(() => startNextRound(code, playerId))
-            }}
-          >
-            Next round
-          </GameButton>
+          {isGuesser && guessing ? (
+            <LetterKeyboard
+              guessedLetters={round?.guessed_letters ?? []}
+              disabled={busy}
+              onGuess={(letter) => {
+                void run(() => guessLetter(code, playerId, letter))
+              }}
+            />
+          ) : null}
         </div>
-      ) : null}
+      </div>
 
       {error ? <p className={styles.error}>{error}</p> : null}
     </section>

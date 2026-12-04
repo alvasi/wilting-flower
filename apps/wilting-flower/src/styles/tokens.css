@@ -1,5 +1,5 @@
 /*
-  Shared design tokens. Orchard mist palette — leaf, blossom, soft field.
+  Shared design tokens. Editorial orchard — leaf, blossom, ink rules.
   Name tokens by job (--color-petal), not by a one-off paint.
 */
 
@@ -8,14 +8,17 @@
   --color-bg: #e7efe8;
   --color-bg-deep: #d3e0d6;
   --color-ink: #15261c;
-  --color-accent: #1f5c40;
+  --color-accent: #1a4f37;
   --color-miss: #b33a4a;
   --color-stem: #2f6b4a;
   --color-petal: #e8919a;
   --color-petal-deep: #d46b78;
   --color-on-accent: #f4faf5;
-  --color-surface: color-mix(in srgb, #ffffff 72%, var(--color-bg));
-  --color-wash: color-mix(in srgb, var(--color-petal) 18%, transparent);
+  --color-surface: color-mix(in srgb, #ffffff 88%, var(--color-bg));
+  --color-surface-strong: color-mix(in srgb, #ffffff 94%, var(--color-bg));
+  --color-wash: color-mix(in srgb, var(--color-petal) 14%, transparent);
+  --color-border: color-mix(in srgb, var(--color-ink) 18%, transparent);
+  --color-muted: color-mix(in srgb, var(--color-ink) 55%, transparent);
 
   /* Space */
   --space-2xs: 0.25rem;
@@ -26,11 +29,12 @@
   --space-xl: 2rem;
   --space-2xl: 3rem;
 
-  /* Radius */
-  --radius-sm: 0.45rem;
-  --radius-md: 0.55rem;
-  --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
+  /* Radius — editorial: sharp bars; soft only for bloom tiles */
+  --radius-sm: 0.35rem;
+  --radius-md: 0.45rem;
+  --radius-lg: 0.55rem;
+  --radius-xl: 0.75rem;
+  --radius-control: 0;
   --radius-pill: 999px;
 
   /* Type */
@@ -41,30 +45,32 @@
   --text-md: 0.95rem;
   --text-base: 1.05rem;
   --text-lg: 1.15rem;
-  --text-xl: clamp(1.5rem, 6vw, 2rem);
-  --text-2xl: clamp(2.1rem, 8vw, 3rem);
-  --text-brand: clamp(2.6rem, 10vw, 4rem);
+  --text-xl: clamp(1.5rem, 4vw, 2rem);
+  --text-2xl: clamp(2.1rem, 5vw, 2.75rem);
+  --text-brand: clamp(2.8rem, 7vw, 3.6rem);
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
-  --letter-room-code: 0.28em;
+  --letter-room-code: 0.2em;
   --letter-mask: 0.08em;
+  --letter-eyebrow: 0.08em;
 
   /* Controls */
-  --control-height: 2.85rem;
-  --control-height-sm: 2.55rem;
+  --control-height: 3rem;
+  --control-height-sm: 2.35rem;
   --control-pad-x: var(--space-lg);
   --control-pad-y: 0.7rem;
   --control-pad-x-sm: 0.9rem;
-  --control-pad-y-sm: 0.6rem;
+  --control-pad-y-sm: 0.55rem;
   --control-border-width: 1.5px;
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
 
-  /* Layout */
-  --layout-max-width: 26rem;
-  --plant-max-width: 12rem;
-  --mask-slot-min-width: 1.6rem;
+  /* Layout — web-first editorial board */
+  --layout-max-width: 60rem;
+  --layout-narrow: 26rem;
+  --plant-max-width: 14rem;
+  --mask-slot-min-width: 1.75rem;
   --line-height-body: 1.55;
 
   /* Motion */
@@ -86,8 +92,11 @@
     --color-petal: #e3a8ae;
     --color-petal-deep: #d48a94;
     --color-on-accent: #102016;
-    --color-surface: color-mix(in srgb, #1a2820 85%, #000);
+    --color-surface: color-mix(in srgb, #1a2820 88%, #000);
+    --color-surface-strong: color-mix(in srgb, #223229 90%, #000);
     --color-wash: color-mix(in srgb, var(--color-petal) 12%, transparent);
+    --color-border: color-mix(in srgb, var(--color-ink) 22%, transparent);
+    --color-muted: color-mix(in srgb, var(--color-ink) 58%, transparent);
     color-scheme: dark;
   }
 }

@@ -18,9 +18,14 @@ from app.schemas import PlayerState, RoomState, RoundState
 from app.store import RoomStore
 
 
-def create_room(store: RoomStore, player_name: str) -> Room:
+def create_room(
+    store: RoomStore,
+    player_name: str,
+    game_id: str = "wilting-flower",
+) -> Room:
     room = Room(
         code=store.new_code(),
+        game_id=game_id,
         host=Player(id=new_player_id(), name=player_name),
     )
     store.save(room)
@@ -128,6 +133,7 @@ def to_room_state(room: Room, player_id: str) -> RoomState:
 
     return RoomState(
         code=room.code,
+        game_id=room.game_id,
         status=room.status,
         host=_player_state(room.host),
         guest=_player_state(room.guest) if room.guest else None,

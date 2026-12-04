@@ -1,0 +1,12 @@
+{
+  "name": "wilting-flower",
+  "private": true,
+  "description": "Monorepo for Wilting Flower and future mini-games",
+  "scripts": {
+    "dev:web": "npm --prefix apps/wilting-flower run dev",
+    "dev:api": "cd services/api && uv run fastapi dev --host 127.0.0.1 --port 8000",
+    "build:web": "npm --prefix apps/wilting-flower run build",
+    "test:api": "cd services/api && uv run pytest -q",
+    "lint:web": "npm --prefix apps/wilting-flower run build"
+  }
+}

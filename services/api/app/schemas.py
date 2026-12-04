@@ -1,5 +1,5 @@
-"""JSON that crosses the network. frontend/src/types/room.ts mirrors the
-response classes below. If you add a field here, add it there too.
+"""JSON that crosses the network. apps/wilting-flower/src/types/room.ts
+mirrors the response classes below. If you add a field here, add it there too.
 """
 
 from pydantic import BaseModel, Field, field_validator
@@ -64,6 +64,7 @@ class RoundState(BaseModel):
 
 class RoomState(BaseModel):
     code: str
+    game_id: str
     status: RoomStatus
     host: PlayerState
     guest: PlayerState | None = None

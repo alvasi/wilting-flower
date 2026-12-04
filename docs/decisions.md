@@ -11,12 +11,15 @@ A simple log of choices and why we made them. Add new bullets under the right ca
 
 ## Architecture
 
+- **Monorepo (`apps/` + `services/`)** — Wilting Flower is the first mini-game; shared API can host more games later (`docs/monorepo.md`).
 - **Python FastAPI backend + React/TypeScript frontend** — clear API boundary; typed models on both sides.
+- **Rooms tagged with `game_id`** — shared lobby/API without assuming one game forever.
+- **UI on GitHub Pages, API on Render** — static portfolio URL (`alvasi.github.io/wilting-flower`) cannot run FastAPI; split is the usual pattern.
 - **In-memory rooms on the server** — fine for a prototype; no database until persistence matters.
 - **Browser polls room state** — simple sync for two clients without WebSockets yet.
-- **One API module on the client (`frontend/src/api/rooms.ts`)** — screens never talk HTTP directly.
-- **Custom UI under `frontend/src/components/`** — game chrome is first-class, not a generic UI kit.
-- **Art slots under `frontend/src/assets/flower/`** — stills and sprite sheets can be replaced without rewiring gameplay.
+- **One API module on the client (`apps/wilting-flower/src/api/rooms.ts`)** — screens never talk HTTP directly; `VITE_API_BASE` for production.
+- **Custom UI under `apps/wilting-flower/src/components/`** — game chrome is first-class, not a generic UI kit.
+- **Art slots under `apps/wilting-flower/src/assets/flower/`** — stills and sprite sheets can be replaced without rewiring gameplay.
 
 ## UX
 
@@ -29,11 +32,11 @@ A simple log of choices and why we made them. Add new bullets under the right ca
 
 ## Visual design and art
 
-- **Shared design tokens for space, type, radius, and controls** — components use `--space-*`, `--text-*`, `--radius-*`, `--control-*` so the UI stays consistent when art and screens evolve (`frontend/src/styles/tokens.css`).
+- **Shared design tokens for space, type, radius, and controls** — components use `--space-*`, `--text-*`, `--radius-*`, `--control-*` so the UI stays consistent when art and screens evolve (`apps/wilting-flower/src/styles/tokens.css`).
 - **Orchard flower drops instead of hangman** — each miss drops a bloom; exhausted guesses wilt the whole plant.
 - **Seven still stages (0–6)** — stage art follows `wrong_guesses`; transparent, square-ish frames.
 - **Frame-by-frame sprite sheets for motion** — hand-drawn drop/wilt; plant stills hold the pose before/after.
-- **Placeholder art first** — stand-in SVGs/PNGs so engineering and art can move in parallel (export notes in `frontend/src/assets/flower/README.md`).
+- **Placeholder art first** — stand-in SVGs/PNGs so engineering and art can move in parallel (export notes in `apps/wilting-flower/src/assets/flower/README.md`).
 
 ## Design process
 

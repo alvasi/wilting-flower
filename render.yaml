@@ -1,0 +1,21 @@
+# Blueprint for the shared mini-game API (Render).
+# https://render.com/docs/blueprint-spec
+#
+# After merge: Render → New → Blueprint → connect this repo.
+# Then set GitHub Actions secret VITE_API_BASE to the service URL
+# (e.g. https://wilting-flower-api.onrender.com) so Pages builds can call it.
+
+services:
+  - type: web
+    name: wilting-flower-api
+    runtime: python
+    plan: free
+    rootDir: services/api
+    buildCommand: pip install uv && uv sync --frozen
+    startCommand: uv run uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: CORS_ORIGINS
+        value: https://alvasi.github.io,http://localhost:5173,http://127.0.0.1:5173
+      - key: PYTHON_VERSION
+        value: "3.13.4"

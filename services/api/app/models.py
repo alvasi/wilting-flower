@@ -65,6 +65,8 @@ class Round(BaseModel):
 
 class Room(BaseModel):
     code: str
+    # Shared API can host multiple mini-games; rooms are tagged by game_id.
+    game_id: str = "wilting-flower"
     status: RoomStatus = RoomStatus.WAITING
     host: Player
     guest: Player | None = None

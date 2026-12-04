@@ -1,5 +1,7 @@
 @import "./styles/tokens.css";
 
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap");
+
 body {
   margin: 0;
   font-family: var(--font-body);
@@ -20,6 +22,7 @@ section + section {
 
 h1,
 h2 {
+  font-family: var(--font-display);
   font-weight: 500;
   color: var(--color-accent);
 }

@@ -1,6 +1,6 @@
 /*
   Shared design values. Screens and index.css use these names.
-  When the game art arrives, change the values in this file.
+  Orchard plant stage art lives in src/assets/flower/.
 
   Name a token by its job (--color-petal), not by the current paint (--pink-400).
   Layout for one screen belongs beside that screen, for example
@@ -15,7 +15,8 @@
   --color-stem: #3f6b4a;
   --color-petal: #c47b84;
 
-  --font-body: system-ui, sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", sans-serif;
+  --font-display: "Fraunces", "Palatino Linotype", serif;
   --space-md: 1.25rem;
   --space-lg: 2rem;
 

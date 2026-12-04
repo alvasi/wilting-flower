@@ -15,7 +15,7 @@ body {
   font-size: var(--text-base);
   line-height: var(--line-height-body);
   color: var(--color-ink);
-  background-color: var(--color-paper-deep);
+  background-color: var(--color-bg);
 }
 
 h1,

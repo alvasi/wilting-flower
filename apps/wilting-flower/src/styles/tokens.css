@@ -5,9 +5,9 @@
 
 :root {
   /* Color — warm paper page; leaf wash only on art panels */
-  --color-bg: #f6f4ef;
+  --color-bg: #f7f6f2;
   --color-bg-deep: #e4e7e1;
-  --color-paper-deep: #ebe6dc;
+  --color-paper-deep: #f7f6f2;
   --color-ink: #1a1814;
   --color-accent: #1a1814;
   --color-miss: #9c3b3b;

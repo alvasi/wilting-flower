@@ -1,6 +1,8 @@
 # Monorepo layout
 
-This repo is set up so Wilting Flower is the first mini-game, not the last.
+This repo (**minigames**) holds small multiplayer games. Wilting Flower is the
+first app, not the last. The GitHub slug is the umbrella; each game keeps its
+own folder and Pages path.
 
 ```text
 /
@@ -10,8 +12,18 @@ This repo is set up so Wilting Flower is the first mini-game, not the last.
     api/                # Shared FastAPI (rooms tagged with game_id)
   docs/
   render.yaml           # API host blueprint (Render)
-  package.json          # Root scripts: npm run dev:web / test:api / …
+  package.json          # Root name: minigames; scripts: npm run dev:web / test:api / …
 ```
+
+## Naming
+
+| Layer | Name | Why |
+|-------|------|-----|
+| GitHub repo / root package | `minigames` | Collection of games |
+| App folder + Pages path | `wilting-flower` | Product brand for this hangman game |
+| Render API service | `wilting-flower-api` | First consumer of the shared API (fine to keep) |
+
+Do **not** rename `apps/wilting-flower` when renaming the repo.
 
 ## Adding another mini-game later
 
@@ -34,7 +46,7 @@ npm run dev:web
 
 | Piece | Where |
 |-------|--------|
-| UI | GitHub Pages → `https://alvasi.github.io/wilting-flower/` |
+| UI (Wilting Flower) | GitHub Pages → `https://alvasi.github.io/wilting-flower/` |
 | API | Render (see `render.yaml`) |
 
 Set Actions secret `VITE_API_BASE` to the Render URL (no trailing slash) so the Pages build can reach the API from phones and desktops.

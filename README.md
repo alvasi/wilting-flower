@@ -1,11 +1,16 @@
-# Wilting Flower
+# Minigames
 
-Two-player word game for friends. Each wrong guess drops an orchard flower.
-After six misses, the plant wilts.
+Monorepo for small two-player games. **Wilting Flower** is the first app; the
+API is shared for games you add later.
 
-This repo is a **mini-game monorepo**: Wilting Flower is the first app; the API
-is shared for games you add later. Layout notes: [docs/monorepo.md](docs/monorepo.md).
-Design choices: [docs/decisions.md](docs/decisions.md).
+Layout notes: [docs/monorepo.md](docs/monorepo.md).  
+Design choices (Wilting Flower): [docs/decisions.md](docs/decisions.md).
+
+## Apps
+
+| App | Path | Live UI |
+|-----|------|---------|
+| Wilting Flower | `apps/wilting-flower` | https://alvasi.github.io/wilting-flower/ |
 
 ## Layout
 
@@ -28,7 +33,7 @@ npm run dev:web
 
 Open two browser windows on the Vite URL. Create a room in one, join with the code in the other.
 
-## Deploy (portfolio URL)
+## Deploy (Wilting Flower)
 
 Target UI: **https://alvasi.github.io/wilting-flower/**
 
@@ -49,3 +54,14 @@ npm run test:web
 ```
 
 Phones open the Pages URL; both players use the same hosted API via room codes.
+
+## Repo name
+
+GitHub repo slug should be **`minigames`** (umbrella). Keep `apps/wilting-flower`
+and the Pages path `/wilting-flower/` as the game brand. If the remote is still
+`alvasi/wilting-flower`, rename it under **Settings → General → Repository name**,
+then update local remotes:
+
+```bash
+git remote set-url origin https://github.com/alvasi/minigames.git
+```

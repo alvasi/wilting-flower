@@ -11,7 +11,8 @@ A simple log of choices and why we made them. Add new bullets under the right ca
 
 ## Architecture
 
-- **Monorepo (`apps/` + `services/`)** — Wilting Flower is the first mini-game; shared API can host more games later (`docs/monorepo.md`).
+- **Monorepo named `minigames` (`apps/` + `services/`)** — umbrella repo/package; Wilting Flower stays `apps/wilting-flower` with Pages path `/wilting-flower/` (`docs/monorepo.md`).
+- **Monorepo layout (`apps/` + `services/`)** — Wilting Flower is the first mini-game; shared API can host more games later.
 - **Python FastAPI backend + React/TypeScript frontend** — clear API boundary; typed models on both sides.
 - **Rooms tagged with `game_id`** — shared lobby/API without assuming one game forever.
 - **UI on GitHub Pages, API on Render** — static portfolio URL (`alvasi.github.io/wilting-flower`) cannot run FastAPI; split is the usual pattern.
